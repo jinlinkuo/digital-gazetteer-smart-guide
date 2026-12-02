@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="zh-Hant-TW" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>從數位方志到智慧導覽｜生成式 AI 在觀光教學與地方體驗的實踐與挑戰</title>
+<meta name="description" content="郭俊麟副教授於真理大學觀光事業學系的專題演講互動閱讀版：知識庫與三種 AI 協作模式、自然地理學課堂、鄉志 GPT、防災製圖、太魯閣解說員培力、吉野單車走讀、豐田村 AI 口譯，以及 GeoAI 展望。">
+<meta property="og:title" content="從數位方志到智慧導覽">
+<meta property="og:description" content="生成式 AI 如何放大既有的專業與能力？演講投影片 × 科普文章的互動閱讀版。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="assets/img/slides/slide-02.jpg">
+<meta name="theme-color" content="#a4503e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23a4503e'/%3E%3Cpath d='M32 14c-8 0-14 6-14 14 0 10 14 22 14 22s14-12 14-22c0-8-6-14-14-14zm0 19a5 5 0 110-10 5 5 0 010 10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">數位方志<span> → </span>智慧導覽</a>
+    <nav class="chapnav" aria-label="章節">
+      <a href="#ch1">一・知識庫</a>
+      <a href="#ch2">二・課堂</a>
+      <a href="#ch3">三・地方知識</a>
+      <a href="#ch4">四・走讀與口譯</a>
+      <a href="#ch5">五・GeoAI 座談</a>
+      <a href="#slides">投影片</a>
+      <a href="#next">下一步</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="切換深淺色">◐</button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">真理大學觀光事業學系・專題演講互動閱讀版</span>
+      <h1>從數位方志<br>到<span class="accent">智慧導覽</span></h1>
+      <p class="sub">生成式 AI 在觀光教學與地方體驗的實踐與挑戰</p>
+      <p class="thesis">這不是一場介紹「哪套 AI 工具最好用」的演講，<br>而是談<strong>生成式 AI 如何放大我們既有的專業與能力</strong>。</p>
+      <div class="meta">
+        <span><b>主講</b>　郭俊麟｜國立東華大學臺灣文化學系副教授</span>
+        <span><b>日期</b>　2026 年 11 月 2 日</span>
+        <span><b>內容</b>　簡報 58 頁 × 科普文章五篇</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="#ch1">開始閱讀 ↓</a>
+        <a class="btn btn-ghost" href="#slides">直接看投影片</a>
+      </div>
+    </div>
+    <figure class="speaker">
+      <img src="assets/img/speaker.png" alt="郭俊麟老師手持麥克風演講的插畫" width="560" height="643">
+      <figcaption class="tag">郭俊麟<small>專業、經驗與判斷</small></figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap unitmap">
+    <h2>演講的七個單元 ＋ 交流｜點選直接前往</h2>
+    <div class="units">
+      <a class="unit" href="#ch2"><span class="n">01</span><span><b>自然地理學課堂</b><small>AI 支持教材、學習與實察</small></span></a>
+      <a class="unit" href="#ch3-gazetteer"><span class="n">02</span><span><b>吉安鄉志數位應用</b><small>電子書、故事地圖與 GPT 檢核</small></span></a>
+      <a class="unit" href="#ch3-disaster"><span class="n">03</span><span><b>防災與 AI 協作製圖</b><small>故事地圖、GIS 與專業判讀</small></span></a>
+      <a class="unit" href="#ch3-taroko"><span class="n">04</span><span><b>太魯閣解說員培力</b><small>知識轉譯與數位敘事共創</small></span></a>
+      <a class="unit" href="#ch4-yoshino"><span class="n">05</span><span><b>吉野村單車走讀</b><small>對話選點、有聲導覽與 3D 探索</small></span></a>
+      <a class="unit" href="#ch4-toyota"><span class="n">06</span><span><b>豐田村 AI 文史口譯</b><small>跨語言交流、監測與修正</small></span></a>
+      <a class="unit" href="#ch5"><span class="n">07</span><span><b>GeoAI 與多模態展望</b><small>文字、圖像、語音與空間整合</small></span></a>
+      <a class="unit" href="#ch5-panel"><span class="n">08</span><span><b>交流與討論</b><small>從各自專業延伸應用</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHAPTER 1 ================= -->
+<section class="chapter" id="ch1">
+  <div class="wrap">
+    <header class="chap-head reveal">
+      <div class="chap-no">01</div>
+      <div class="chap-kicker">第一篇・開場與核心觀念</div>
+      <h2>讓 AI 放大你的專業：知識庫與三種協作模式</h2>
+      <div>
+        <p class="chap-lead">先講結論，再談案例。老師使用 AI 有兩個天生優勢：習慣把脈絡講清楚，也各自擁有專業。最有效的用法，是讓 AI 放大你原本就擅長的事。</p>
+        <div class="chap-meta"><span class="pill">對應投影片 p.1–5</span><span class="pill">全文約 9 分鐘</span></div>
+      </div>
+    </header>
+
+    <div class="takeaways reveal">
+      <div class="take"><div class="k">重點 1</div><p>比學會哪套工具更重要的，是建立自己的<strong>個人知識基礎設施（PKI）</strong>：Know-what、Know-how、Know-why。</p></div>
+      <div class="take"><div class="k">重點 2</div><p>對話、知識增強、代理行動<strong>不是能力高低的階梯</strong>，而是並行的三種協作方式。</p></div>
+      <div class="take"><div class="k">重點 3</div><p>人的角色從「工具操作者」轉為<strong>「人機協作設計者」</strong>：策展知識、設計工作、監督責任。</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">示範</span>一場講座，如何與 AI 共同構思？</h3>
+      <p class="desc">既然要談 AI，就先示範「這場演講是怎麼準備的」。點選每個步驟，看看人與 AI 各做了什麼——特別留意標有「轉折」的兩步。</p>
+      <div class="stepper" data-stepper>
+        <ol class="steps" role="tablist">
+          <li><button role="tab" aria-selected="true" data-i="0"><span class="num">1</span>了解聽眾</button></li>
+          <li><button role="tab" aria-selected="false" data-i="1"><span class="num">2</span>聚焦講題<span class="flag">轉折</span></button></li>
+          <li><button role="tab" aria-selected="false" data-i="2"><span class="num">3</span>提供真實素材</button></li>
+          <li><button role="tab" aria-selected="false" data-i="3"><span class="num">4</span>組織大綱腳本<span class="flag">轉折</span></button></li>
+          <li><button role="tab" aria-selected="false" data-i="4"><span class="num">5</span>對話修訂查核</button></li>
+          <li><button role="tab" aria-selected="false" data-i="5"><span class="num">6</span>整合成果</button></li>
+        </ol>
+        <div class="step-view" aria-live="polite">
+          <div class="panel" data-p="0"><h4>01 了解聽眾</h4><p>請 AI 搜尋系所網站，分析教師的專業背景。</p><div class="who"><span class="chip">AI：搜尋、分析</span><span class="chip terra">我：確認對象</span></div></div>
+          <div class="panel" data-p="1" hidden><h4>02 聚焦講題</h4><p>對照自己的專業，確立講題與簡介。</p><div class="callout gold"><p><b>轉折：</b>AI 一開始建議談「觀光教育如何導入 AI」，但觀光不是我的專業，這樣講等於班門弄斧。應該從自己做過、已經落地的事出發，找出能與觀光系老師對話的地方。</p></div><div class="who"><span class="chip">AI：提出建議</span><span class="chip terra">我：判斷與否決</span></div></div>
+          <div class="panel" data-p="2" hidden><h4>03 提供真實素材</h4><p>交給 AI 自己的教學、實務與研究簡報、文章與評分表。</p><div class="who"><span class="chip terra">我：提供素材</span><span class="chip">AI：消化整理</span></div></div>
+          <div class="panel" data-p="3" hidden><h4>04 組織大綱腳本</h4><p>安排主線與時間，規劃逐頁的內容與圖文。</p><div class="callout gold"><p><b>轉折：</b>AI 原本把地方志放在第一個案例。考量聽眾多是老師，從一門課的教學談起會更貼近，於是調整了順序。</p></div><div class="who"><span class="chip">AI：草擬架構</span><span class="chip terra">我：依聽眾調整</span></div></div>
+          <div class="panel" data-p="4" hidden><h4>05 對話修訂查核</h4><p>調整案例與自己扮演的角色，核對來源、數據與界線。</p><div class="who"><span class="chip">AI：修訂</span><span class="chip terra">我：查核來源與數據</span></div></div>
+          <div class="panel" data-p="5" hidden><h4>06 整合成果</h4><p>產出完整版的大綱、腳本、素材與製作規劃。</p><p style="font-size:15px;color:var(--ink-2)">簡報本身也是這樣做的：先與 AI 對話確立「水彩、溫暖、帶個人風格」的視覺樣式，再一頁頁生成圖像，最後放到 Canva 排序、修正文字並發布。經驗上，不要直接請 AI 輸出可編輯的簡報檔。</p><div class="who"><span class="chip">AI：整理、構思與製作</span><span class="chip terra">我：提出方向、提供素材並判斷</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">觀念</span>AI 時代，為什麼更需要自己的知識庫？</h3>
+      <p class="desc">AI 是通用型工具。要讓它有你的風格、更了解你，就得先把你的知識交給它。郭老師從七、八年前起，把課程、會議、讀書筆記、研究初稿整理進 Notion，原始檔案則放在雲端硬碟。</p>
+      <div class="pki">
+        <div class="sources">
+          <div class="card"><div class="tagline">NOTION</div><h4>筆記、索引、工作脈絡</h4><p style="font-size:15px;color:var(--ink-2)">有標題、有脈絡、有層次，像自己的維基百科；每年開課複製去年頁面再修改，也能直接發布成課程網站。</p></div>
+          <div class="card"><div class="tagline">GOOGLE DRIVE</div><h4>史料、圖資、文件成果</h4><p style="font-size:15px;color:var(--ink-2)">存放大量原始檔案，由 Notion 的索引指向它們。</p></div>
+        </div>
+        <div class="core">個人知識基礎設施（PKI）<small>Personal Knowledge Infrastructure｜從個人知識管理走向 AI 協作的基礎設施</small></div>
+        <p class="hint">點選三個層次展開說明</p>
+        <div class="layers">
+          <button class="layer" aria-expanded="false"><b>Know-what</b><span class="sm">知識內容</span><span class="more">蒐集、整理、系統化個人的知識資產。</span></button>
+          <button class="layer" aria-expanded="false"><b>Know-how</b><span class="sm">工作方法</span><span class="more">建立可以複用的流程與工作脈絡。例如把一次簡報的風格整理成 Skill，下次直接沿用。</span></button>
+          <button class="layer" aria-expanded="false"><b>Know-why</b><span class="sm">決策脈絡</span><span class="more">記錄思考過程與脈絡，支撐更好的判斷。AI 會逐漸了解你如何做決策、寫文章、教課。</span></button>
+        </div>
+      </div>
+      <p class="quote">不要只教學生向 AI 取得答案，更要教他們持續累積、組織與檢驗自己的知識。<span class="qe">」</span><cite>投影片 p.3</cite></p>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">互動</span>AI 的三種協作模式：是階梯，還是並行？</h3>
+      <p class="desc">郭老師原本以為這三種模式是由初階到高階的演進——直到與 AI 討論時，AI 反而提醒他另一種看法。切換看看兩種理解的差別。</p>
+      <div class="mode-toggle seg" role="tablist">
+        <button role="tab" aria-selected="true" data-mode="stairs">我原本以為：由低到高的階梯</button>
+        <button role="tab" aria-selected="false" data-mode="parallel">AI 提醒我：三者其實並行</button>
+      </div>
+      <div class="modes stairs" id="modes">
+        <div class="mode"><div class="en">01 Conversational AI</div><h4>對話與生成</h4><div class="role">我提問，AI 回應</div><ul><li>資訊檢索、寫作、教學設計</li></ul></div>
+        <div class="mode"><div class="en">02 Knowledge-Augmented AI</div><h4>知識增強</h4><div class="role">我提供知識與規則</div><ul><li>檢索增強生成（RAG）、專業知識庫、Skills</li><li>例：第三篇的吉安鄉志 GPT</li></ul></div>
+        <div class="mode"><div class="en">03 Agentic AI</div><h4>代理與行動</h4><div class="role">我設定目標與權限</div><ul><li>請 AI 操作 GIS 畫出避難所分布圖</li><li>草擬婉拒會議的信，確認後才寄出</li><li>每週五整理 GeoAI 新研究</li></ul></div>
+        <div class="base">共同基礎｜個人知識基礎設施：資料、經驗、方法與工作脈絡</div>
+      </div>
+      <p class="mode-verdict" id="modeVerdict" aria-live="polite">看起來像是一路「升級」……真的是這樣嗎？</p>
+      <div class="callout sage"><p>即使有了代理，仍然經常需要用對話的方式與 AI 合作。比起急著培養 AI 代理、追求效率，郭老師反而更享受「慢」與品味的過程。</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">轉向</span>從操作工具到設計協作</h3>
+      <p class="desc">生成式 AI 教育的核心，將從「如何有效使用 AI」，轉向「如何設計<strong>可信任、可驗證且可治理</strong>的人機協作系統」。過去許多講座介紹十種工具，九種用不到，而且很快被新版本取代。</p>
+      <div class="shift">
+        <div class="from"><h4>工具操作者</h4><p>下指令、操作軟體</p></div>
+        <div class="arrow" aria-hidden="true">➜</div>
+        <div class="to"><h4>人機協作設計者</h4><p>組織知識、設計流程、監督結果</p></div>
+      </div>
+      <p class="hint" style="margin-top:18px">翻開三張卡，看每種身分的具體例子</p>
+      <div class="flips">
+        <button class="flip" aria-pressed="false"><div class="inner"><div class="face front"><div class="ic">📚</div><b>知識策展者</b><span class="sm">選擇、組織、檢驗知識</span><span class="turn">點我翻面 ↻</span></div><div class="face back">網路上如果十篇文章有九篇寫錯，AI 很可能會相信那九篇。所以要懂得篩選可以被驗證的資料。</div></div></button>
+        <button class="flip" aria-pressed="false"><div class="inner"><div class="face front"><div class="ic">⚙️</div><b>工作設計者</b><span class="sm">設定目標、流程與分工</span><span class="turn">點我翻面 ↻</span></div><div class="face back">設計一場走讀活動或一個展覽專案時，決定哪些工作交給 AI、哪些留給自己。</div></div></button>
+        <button class="flip" aria-pressed="false"><div class="inner"><div class="face front"><div class="ic">🛡️</div><b>責任監督者</b><span class="sm">驗證結果、治理風險</span><span class="turn">點我翻面 ↻</span></div><div class="face back">新聞上常見地圖標錯地名，事後推說「那是 AI 畫的」。但責任不在 AI，而在使用 AI 的人。</div></div></button>
+      </div>
+      <div class="callout gold"><p><b>討論提問：</b>當 AI 越來越能替我們完成工作，我們應該培養學生哪些能力，才能確保他們仍然是知識與行動的主導者？</p></div>
+    </div>
+
+    <div class="block">
+      <div class="strip-head"><h4>本篇對應投影片</h4><span class="hint" style="margin:0">點圖放大，可用 ← → 翻頁</span></div>
+      <div class="strip" data-slides="1,2,3,4,5"></div>
+    </div>
+
+    <details class="fulltext" id="full-1">
+      <summary>閱讀第一篇全文<span class="rt">約 9 分鐘</span></summary>
+      <div class="prose">
+<p class="byline">國立東華大學臺灣文化學系　郭俊麟副教授　jinlin@gms.ndhu.edu.tw</p>
+<h3>前言：先講結論</h3>
+<p>我的訓練背景是地理學，偏向人文地理，教學、地方志編纂、防災、解說培力、單車走讀與跨語言導覽都有參與。這次受邀到真理大學觀光事業學系分享，決定先講結論，再談案例：本系列要談的不是哪一套 AI 工具最好用，而是生成式 AI 如何放大我們既有的專業與能力。</p>
+<p>老師使用 AI，其實有兩個天生的優勢。第一，老師為了教學，必須把一件事的脈絡、原因與方法講清楚；而跟 AI 交代得越清楚，它的回饋就越完整。第二，每位老師都有自己的專業。老師們要兼顧教學、行政、輔導與研究，時間有限，最有效的用法不是跳去做自己不熟悉的領域，而是讓 AI 放大原本就擅長的事。</p>
+<p>本系列的案例依演講的七個單元安排：自然地理學課堂（AI 支持教材、學習與實察）、吉安鄉志數位應用（電子書、故事地圖與 GPT 檢核）、防災與 AI 協作製圖（故事地圖、GIS 與專業判讀）、太魯閣解說員培力（知識轉譯與數位敘事共創）、吉野村單車走讀（對話選點、有聲導覽與 3D 探索）、豐田村 AI 文史口譯（跨語言交流、監測與修正），以及 GeoAI 與多模態展望（文字、圖像、語音與空間整合）。</p>
+<h3>一、示範：一場講座如何與 AI 共同構思</h3>
+<p>既然要談 AI，就從「這場演講是怎麼準備的」開始示範。整個過程可以分成六個步驟：</p>
+<ol>
+<li>了解聽眾：請 AI 搜尋系所網站，分析教師的專業背景。</li>
+<li>聚焦講題：對照自己的專業，確立講題與簡介。</li>
+<li>提供真實素材：交給 AI 自己的教學、實務與研究簡報、文章與評分表。</li>
+<li>組織大綱腳本：安排主線與時間，規劃逐頁的內容與圖文。</li>
+<li>對話修訂查核：調整案例與自己扮演的角色，核對來源、數據與界線。</li>
+<li>整合成果：產出完整版的大綱、腳本、素材與製作規劃。</li>
+</ol>
+<p>其中有兩個轉折值得一提。在聚焦講題時，AI 一開始建議談「觀光教育如何導入 AI」，但觀光並不是我的專業，這樣講等於班門弄斧；應該從自己做過、已經落地的事出發，找出能與觀光系老師對話的地方。在組織大綱時，AI 原本把地方志放在第一個案例，考量聽眾多是老師，從一門課的教學談起會更貼近，於是調整了順序。</p>
+<p>這六個步驟背後的分工是：我提出方向、提供素材並判斷；AI 協助整理、構思與製作。中心始終是自己的專業、經驗與判斷。</p>
+<p>製作簡報的方式也是如此：先和 AI 對話幾次，確立水彩、溫暖、帶有個人風格的視覺樣式，再一頁頁生成；要修改時，只要在畫面上標記哪裡要改，AI 就能修正。經驗上，不要直接請 AI 輸出可編輯的簡報檔，效果往往不理想；比較好的做法，是先生成每一頁的圖像，再放到 Canva 排序、修正文字並發布線上版本。字不要太小、資訊不要太滿，這些版面原則也可以事先與 AI 討論。</p>
+<h3>二、AI 時代，為什麼更需要自己的知識庫</h3>
+<p>與學會哪一套工具相比，更重要的是建立自己的知識庫，我稱之為「個人知識基礎設施」（Personal Knowledge Infrastructure，PKI），也就是從個人知識管理，走向 AI 協作的基礎設施。AI 是通用型的工具，要讓它有你的風格、更了解你、配合你的需求，就必須先把你的知識交給它。</p>
+<p>我的個人知識基礎設施由兩個部分組成：Notion 存放筆記、索引與工作脈絡；Google 雲端硬碟存放史料、圖資與文件成果。從七、八年前開始，就把課程網站與紀錄、各類會議資料、讀書筆記與心得、研究報告與論文初稿整理到 Notion 上。兩者的分工是：Notion 有標題、有脈絡、有層次，像一份索引；雲端硬碟則存放大量的原始檔案。Notion 就像自己的維基百科，可以用關鍵字搜尋，每年開課時複製去年的課程頁面再修改，也能直接發布成課程網站。</p>
+<p>這套知識庫可以分成三層：</p>
+<ol>
+<li>Know-what（知識內容）：蒐集、整理、系統化個人的知識資產。</li>
+<li>Know-how（工作方法）：建立可以複用的流程與工作脈絡。</li>
+<li>Know-why（決策脈絡）：記錄思考過程與脈絡，支撐更好的判斷。</li>
+</ol>
+<p>這三個層次，也呼應知識管理文獻對知識類型的經典區分（Lundvall &amp; Johnson, 1994）。有了這樣的基礎，AI 就能逐漸了解你如何做決策、如何寫文章、如何教課。同樣的觀念也適用於學生：很多學生跳過整理筆記這一步，只想快速從 AI 取得答案；如果能把學習過程中卡關的地方、怎麼突破的經驗累積下來，AI 也能更了解你。歸結成一句話：「不要只教學生向 AI 取得答案，更要教他們持續累積、組織與檢驗自己的知識。」</p>
+<h3>三、從問答工具到行動代理：AI 的三種協作模式</h3>
+<p>AI 的協作方式可以分成三種：</p>
+<table>
+<tr><th><strong>模式</strong></th><th><strong>人的角色</strong></th><th><strong>典型用途</strong></th></tr>
+<tr><td>對話與生成（Conversational AI）</td><td>我提問，AI 回應</td><td>資訊檢索、寫作、教學設計</td></tr>
+<tr><td>知識增強（Knowledge-Augmented AI）</td><td>我提供知識與規則</td><td>檢索增強生成（RAG）、專業知識庫、Skills</td></tr>
+<tr><td>代理與行動（Agentic AI）</td><td>我設定目標與權限</td><td>工作規劃、跨系統執行</td></tr>
+</table>
+<p>在知識增強模式中，AI 在使用者提供的資料範圍內回答與工作，也就是「檢索增強生成」（Retrieval-Augmented Generation，RAG）的概念（Lewis et al., 2020）；第三篇介紹的吉安鄉志 GPT 就是一例。又如做完一份簡報後，可以請 AI 把這次的風格整理成一個 Skill，下次做類似的簡報時直接沿用。</p>
+<p>在代理與行動模式中，例子包括：請 AI 操作 GIS 軟體，畫出光復鄉防災避難所的分布圖；請它用禮貌的語氣草擬一封婉拒會議的信，確認後才寄出；或排程請它每週五整理 GeoAI 領域的新研究，回報重點。</p>
+<p>我原本以為這三種模式是由初階到高階的演進，但在與 AI 討論時，AI 反而提醒我：它們其實是並行的。即使有了代理，仍然經常需要用對話的方式與 AI 合作。三種模式不是能力高低的排名，而是 AI 獲得的工作脈絡、任務範圍及自主權不同；而三者的共同基礎，正是個人知識基礎設施：資料、經驗、方法與工作脈絡。</p>
+<p>還有一點想提醒：網路上的 AI 課程廣告越來越多，很多人因此焦慮，急著培養 AI 代理、追求效率。但到了這個年紀，我反而更享受「慢」與品味的過程；好好跟 AI 對話、從它身上多學一些東西，比急著把所有事情交給它更有意思。</p>
+<h3>四、AI 時代的教育轉向：從操作工具到設計協作</h3>
+<p>生成式 AI 教育的核心，將從「如何有效使用 AI」，轉向「如何設計可信任、可驗證且可治理的人機協作系統」。過去兩年，許多 AI 講座介紹了十種工具，其中九種用不到，而且很快就被新版本取代；真正需要培養的，是建立一套與 AI 協作的模式。</p>
+<p>在這個轉向中，人的角色從下指令、操作軟體的「工具操作者」，轉變為組織知識、設計流程、監督結果的「人機協作設計者」，具體包含三種身分：</p>
+<ol>
+<li>知識策展者：選擇、組織、檢驗知識。網路上如果十篇文章有九篇寫錯，AI 很可能會相信那九篇，所以要懂得篩選可以被驗證的資料。</li>
+<li>工作設計者：設定目標、流程與分工，例如設計一場走讀活動或一個展覽專案時，決定哪些工作交給 AI。</li>
+<li>責任監督者：驗證結果、治理風險。新聞上常見地圖標錯地名，事後推說「那是 AI 畫的」；但責任不在 AI，而在使用 AI 的人。</li>
+</ol>
+<p>另一個值得注意的趨勢是：未來許多人會透過自己的 AI 代理來蒐集資訊。例如學生選填志願時，可能直接請 AI 去比較北部各校觀光相關科系的特色與活動，再給出建議。因此，我們會把實習報導、畢業出路等資訊放上系所網站，讓 AI 在搜尋時能找得到系所的特色。</p>
+<h3>結語：當 AI 越來越能替我們完成工作</h3>
+<p>演講最後，我留下一個討論問題：當 AI 越來越能替我們完成工作，我們應該培養學生哪些能力，才能確保他們仍然是知識與行動的主導者？接下來的三篇，將用自己的案例，說明 AI 如何放大教學、地方研究、製圖、解說與跨語言交流的專業；第五篇則整理 GeoAI 的展望與會後的交流。</p>
+<h3>參考資料</h3>
+<ul>
+<li>Lundvall, B.-&#197;., &amp; Johnson, B. (1994). The learning economy. Journal of Industry Studies, 1(2), 23–42.</li>
+<li>Lewis, P., Perez, E., Piktus, A., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33.</li>
+</ul>
+</div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= CHAPTER 2 ================= -->
+<section class="chapter" id="ch2">
+  <div class="wrap">
+    <header class="chap-head reveal">
+      <div class="chap-no">02</div>
+      <div class="chap-kicker">第二篇・單元 1</div>
+      <h2>從自然地理學課堂出發：AI 如何支持教學？</h2>
+      <div>
+        <p class="chap-lead">為文史背景的學生開一門自然地理，從生活與地方出發。備課時間有限，正好是開始導入 AI 的時候——有些嘗試很成功，有些則坦白放棄了。</p>
+        <div class="chap-meta"><span class="pill">對應投影片 p.6–14</span><span class="pill">全文約 8 分鐘</span></div>
+      </div>
+    </header>
+
+    <div class="takeaways reveal">
+      <div class="take"><div class="k">重點 1</div><p>教學目標是讓學生<strong>「看見現象，也說得出判斷的依據」</strong>。AI 協助整理與提問，教師引導觀察與判斷。</p></div>
+      <div class="take"><div class="k">重點 2</div><p>AI 助教刻意<strong>只引導提問、不直接給答案</strong>，讓觀察與判斷留在學習單上，而不是 AI 的對話框裡。</p></div>
+      <div class="take"><div class="k">重點 3</div><p>學生並不天生會用 AI。與其限制，不如引導，核心是<strong>讓資料、推論與修訂的過程看得見</strong>。</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">目標</span>課堂裡，我想讓學生學會什麼？</h3>
+      <div class="grid-3">
+        <div class="card"><div class="tagline">01 概念學習</div><h4>從生活與地方觀察理解自然地理</h4><p style="font-size:14.5px;color:var(--ink-2)">媒介：教材、概念圖與學習單</p></div>
+        <div class="card"><div class="tagline">02 實作觀察</div><h4>把概念帶進實作與野外實察</h4><p style="font-size:14.5px;color:var(--ink-2)">媒介：地景、照片與位置紀錄</p></div>
+        <div class="card"><div class="tagline">03 共同整理</div><h4>用資料與推論形成自己的說明</h4><p style="font-size:14.5px;color:var(--ink-2)">媒介：比較、討論與回到資料查核</p></div>
+      </div>
+      <div class="callout gold"><p><b>小技巧：</b>請 AI 比較華人世界同類課程、檢視自己的教學計畫時，特別要求它<b>誠實、不要刻意討好</b>。語言模型常有迎合使用者的傾向（sycophancy），不特別要求，它往往只會說「你做得很好」。也要交代學生程度、學校定位等條件。</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">體驗</span>試用看看：引導式 AI 助教</h3>
+      <p class="desc">這是依課程設計重現的簡化示範（非原系統）。AI 助教不給答案，只用三個問題引導你；你的回答會自動寫進右邊的學習單四個欄位。</p>
+      <div class="sim" id="tutor">
+        <div class="chat">
+          <figure class="scene" style="margin:0"><img src="assets/img/scene-coast.jpg" alt="學生在海岸邊寫實察筆記的插圖" loading="lazy" width="780" height="400"><figcaption>情境：海岸實察</figcaption></figure>
+          <div id="tutorLog" aria-live="polite"></div>
+          <form id="tutorForm" autocomplete="off">
+            <label class="visually-hidden" for="tutorInput">你的回答</label>
+            <input id="tutorInput" placeholder="輸入你的回答…">
+            <button type="submit">送出</button>
+          </form>
+        </div>
+        <div class="sheet">
+          <h4>📝 我的學習單</h4>
+          <dl>
+            <dt>觀察現象</dt><dd id="ws0"></dd>
+            <dt>形成解釋</dt><dd id="ws1"></dd>
+            <dt>資料依據</dt><dd id="ws2"></dd>
+            <dt>待查問題</dt><dd id="ws3"></dd>
+          </dl>
+          <button class="btn btn-ghost" id="tutorReset" style="margin-top:14px;padding:6px 16px;font-size:14px">重新開始</button>
+        </div>
+      </div>
+      <div class="callout"><p><b>真實的回饋：</b>這個設計看起來很美好，實際使用率卻不高。學生覺得它冰冷，寧願問同學或真人助教；若只是要完成學習單，也可能直接去問其他 AI。</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">實察</span>從教室到野外：先有問題，才能問 AI</h3>
+      <div class="grid-2">
+        <div>
+          <ul class="flow" style="flex-direction:column;gap:22px">
+            <li style="margin-right:0"><b>描述現象</b><span>我看見了什麼？</span></li>
+            <li style="margin-right:0"><b>提出解釋</b><span>哪些概念與證據支持？</span></li>
+            <li style="margin-right:0"><b>回查驗證</b><span>還有哪些可能與待查問題？</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:14px"><div class="tagline">刻意不用 AI 的時候</div><p style="font-size:15px">在野外現場，學生先用五感觀察：可以拍照，但要畫素描、寫手寫筆記。例如到了海岸，學生可能會問：為什麼這裡可以蓋民宿？回來再與 AI 討論，並在學習單上區分<b>哪些是 AI 的回答、哪些是實際的事實</b>。</p></div>
+          <div class="card"><div class="tagline">50 分鐘實作課｜地理眼與數位足跡</div>
+            <div class="bars">
+              <div class="bar">前 30 分鐘：Exif 資訊、手機定位設定、地理眼取景（遠景／中景／近寫）<div class="track"><i data-w="60"></i></div></div>
+              <div class="bar">後 20 分鐘：校園實地練習，每人完成 10 張定位照片 → Google 我的地圖<div class="track"><i data-w="40"></i></div></div>
+            </div>
+            <p style="font-size:14px;color:var(--ink-2);margin-top:10px">照片地圖可作為觀光網站或導覽摺頁的解說點參考，在校園周邊走幾步就能進行。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">盤點</span>課程中導入的 8 項 AI 應用，效果如何？</h3>
+      <p class="desc">每一項的效果並不相同。點選有標記的卡片，看郭老師課後的坦白檢視。</p>
+      <div class="audit" id="audit">
+        <button class="ap" aria-pressed="false" data-k="none"><b>教材中文化</b><span class="st use">課程導入</span></button>
+        <button class="ap" aria-pressed="false" data-k="none"><b>圖表優化改繪</b><span class="st use">課程導入</span></button>
+        <button class="ap" aria-pressed="false" data-k="none"><b>教學概念圖</b><span class="st use">課程導入</span></button>
+        <button class="ap" aria-pressed="false" data-k="none"><b>AI 產製學習單</b><span class="st use">課程導入</span></button>
+        <button class="ap" aria-pressed="false" data-k="none"><b>Notion 課程網站</b><span class="st use">課程導入</span></button>
+        <button class="ap" aria-pressed="false" data-k="qr"><b>QR Code 點名</b><span class="st drop">後來放棄</span></button>
+        <button class="ap" aria-pressed="false" data-k="tutor"><b>AI 助教引導</b><span class="st low">使用率不高</span></button>
+        <button class="ap" aria-pressed="false" data-k="notes"><b>語音轉重點筆記</b><span class="st good">評價不錯</span></button>
+      </div>
+      <div class="audit-detail" id="auditDetail" aria-live="polite"><div class="callout gold"><p>點選上方卡片查看說明。</p></div></div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">成果</span>學生用了 AI，教師更需要看見學習過程</h3>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>檢視環節</th><th>觀察到的問題</th><th>希望學生保留的證據</th></tr></thead>
+        <tbody>
+          <tr><td>資料蒐集</td><td>停留在搜尋與摘錄</td><td>來源、年份與情境</td></tr>
+          <tr><td>資料整理</td><td>內容堆疊，缺少連結</td><td>比較、推論與修訂紀錄</td></tr>
+          <tr><td>成果呈現</td><td>圖文完整，細節仍有疑義</td><td>逐頁查核與修改說明</td></tr>
+        </tbody>
+      </table></div>
+      <p class="quote">這個判斷，依據是什麼？又是如何修訂的？<span class="qe">」</span><cite>投影片 p.13</cite></p>
+      <div class="grid-2">
+        <div class="card"><div class="tagline">回饋的解讀界線｜期末有效問卷 30 份</div><ul style="margin:6px 0 0;padding-left:1.2em;font-size:15px"><li>問卷反映的是使用感受</li><li>分組差異需考慮其他條件</li><li>學習成效仍須另行驗證</li></ul></div>
+        <div class="card"><div class="tagline">另一門課｜產業實習的知識庫</div><p style="font-size:15px">整門課建在 Notion 上，搭配 GIS 實習單位儀表板。AI 把訪視紀錄與心得以記者角度寫成每學期一本<b>實習報導手冊</b>，也在行前分析實習單位類型、提醒注意事項。</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="strip-head"><h4>本篇對應投影片</h4><span class="hint" style="margin:0">點圖放大</span></div>
+      <div class="strip" data-slides="6,7,9,10,11,12,13,14"></div>
+    </div>
+
+    <details class="fulltext" id="full-2">
+      <summary>閱讀第二篇全文<span class="rt">約 8 分鐘</span></summary>
+      <div class="prose">
+<p class="byline">國立東華大學臺灣文化學系　郭俊麟副教授　jinlin@gms.ndhu.edu.tw</p>
+<h3>前言：為文史背景的學生開一門自然地理</h3>
+<p>我任教的系所是人文背景，但因為參與相關的師資培育，需要開設自然地理的課程。過去這類課程多由環境學院的老師授課，內容偏向技術與科學分析，文史背景的學生上起來相當辛苦。於是決定自己開課，從生活與地方出發，結合在地的自然地理案例。這門課是近兩三年重新準備的，當時同時兼任行政職務，備課時間有限，正好也是開始導入 AI 的時候。</p>
+<p>本文依五個環節分享課堂實踐與反思：教學目標、教材整理、AI 助教、實作與實察，以及成果與回饋。</p>
+<h3>一、教學目標：看見現象，也說得出判斷的依據</h3>
+<p>這門課設定了三個學習目標：</p>
+<table>
+<tr><th><strong>學習目標</strong></th><th><strong>內容</strong></th><th><strong>主要媒介</strong></th></tr>
+<tr><td>概念學習</td><td>從生活與地方觀察理解自然地理</td><td>教材、概念圖與學習單</td></tr>
+<tr><td>實作觀察</td><td>把概念帶進實作與野外實察</td><td>地景、照片與位置紀錄</td></tr>
+<tr><td>共同整理</td><td>用資料與推論形成自己的說明</td><td>比較、討論與回到資料查核</td></tr>
+</table>
+<p>目標是讓學生「看見現象，也說得出判斷的依據」。在這個安排中，AI 協助整理與提問，教師引導觀察與判斷。</p>
+<p>AI 也可以用來檢查自己的教學計畫。例如，請 AI 搜尋華人世界大學中同類型的課程，比較這份教學計畫有什麼特點、還有哪裡可以改善。我特別在設定中要求 AI 誠實回答、不要刻意討好或迎合我的觀點。許多語言模型在訓練過程中帶有迎合使用者的傾向，研究上稱為「諂媚」（sycophancy）（Sharma et al., 2024）；若不特別要求，它往往只會說「你做得很好」。條件也要交代清楚：學生的英文程度、地方型大學的定位，請它不要用頂尖大學的標準設計這門課。</p>
+<h3>二、教材整理：原文教材轉譯與圖表視覺化</h3>
+<p>在教材方面，特別找了明尼蘇達大學公開分享的開放教材，用 AI 協助把原文教材轉成中文，並把基礎的圖稿交給 AI 優化改繪，製作教學概念圖，讓學生更容易閱讀；案例則盡量使用在地的例子，從學生的生活出發。學習單利用 Notion 內建的 AI，依照指定的程度與份量產製，再放到 Notion 課程網站上。</p>
+<p>整體來看，這門課導入的 AI 應用包括：教材中文化、圖表優化改繪、教學概念圖、AI 產製學習單、Notion 課程網站、AI 助教引導、語音轉重點筆記，以及 QR Code 點名系統。每一項的效果並不相同，本文第五節會再回頭檢視。</p>
+<h3>三、AI 助教：讓觀察與判斷留在學習單</h3>
+<p>AI 助教是用 Google Gemini 建立的：把教材、資料與學習單都交給它，並刻意設計成引導式的提問，不直接給答案。這個設計分成三個部分：</p>
+<ol>
+<li>課程教材提供脈絡：核心概念、圖表與觀察任務。</li>
+<li>AI 助教負責引導提問：你觀察到什麼？你的依據是什麼？還能怎麼確認？</li>
+<li>學習單負責留下思考：分成「觀察現象」「形成解釋」「資料依據」「待查問題」四個欄位。</li>
+</ol>
+<p>教師則在其中持續引導與檢核：補充概念、確認依據、共同整理。這套設計的核心是：引導提問，讓觀察與判斷留在學習單上，而不是留在 AI 的對話框裡。</p>
+<h3>四、從教室到實察：看到的現象，如何形成解釋？</h3>
+<p>到了野外，學生要依三個步驟思考：</p>
+<ol>
+<li>描述現象：我看見了什麼？</li>
+<li>提出解釋：哪些概念與證據支持？</li>
+<li>回查驗證：還有哪些可能與待查問題？</li>
+</ol>
+<p>學生使用的工具是實察手冊、照片與位置，以及觀察紀錄。原則是「先把現象說清楚，再說明推論的依據」；AI 協助準備與整理，學生形成自己的解釋。</p>
+<p>有些時候，則會刻意不用 AI。在野外現場，學生要先用自己的五感觀察，拍照可以，但要畫素描、寫手寫筆記。野外的行動電源有限，更重要的是，要先有問題，才有辦法問 AI。例如到了海岸，學生可能會問：為什麼這裡可以蓋民宿？為什麼七星潭附近有各種國家風格的民宿，難道沒有管理嗎？先在現場提出問題，回來再與 AI 進一步討論，並在學習單上區分哪些是 AI 的回答、哪些是實際的事實，進行交叉比對。</p>
+<p>另外還設計了一堂 50 分鐘的實作課「地理眼與數位足跡：野外實察攝影與 Google 地圖實作」。前 30 分鐘是概念解說：認識數位照片的 Exif 資訊（拍攝時間、相機型號、GPS 經緯度、高度與方位角），檢查手機的定位設定（iOS 在「隱私權→定位服務→相機」，Android 在「相機設定→儲存位置資訊」），並學習「地理眼」的取景方式：遠景看宏觀、中景看脈絡、近寫看微觀。接著用 Google 相簿檢視照片的位置，再匯入 Google「我的地圖」（My Maps），自動生成地圖點位。後 20 分鐘則是校園實地練習，每人完成 10 張定位照片。課堂上也提醒學生，GPS 會加速耗電。這張照片地圖可以進一步作為觀光網站或導覽摺頁的解說點參考，而且只要在校園周邊走幾步就能進行，很適合各校推廣。</p>
+<h3>五、成果與回饋：學生用了 AI，教師更需要看見學習過程</h3>
+<p>學生分組報告環境永續的案例時，會先請 AI 看過他們的簡報，協助找出問題。AI 看過的作品越多，越容易抓出共同的問題。從課程成果回看，可以整理出三類常見的狀況，以及希望學生保留的證據：</p>
+<table>
+<tr><th><strong>檢視環節</strong></th><th><strong>觀察到的問題</strong></th><th><strong>希望學生保留的證據</strong></th></tr>
+<tr><td>資料蒐集</td><td>停留在搜尋與摘錄</td><td>來源、年份與情境</td></tr>
+<tr><td>資料整理</td><td>內容堆疊，缺少連結</td><td>比較、推論與修訂紀錄</td></tr>
+<tr><td>成果呈現</td><td>圖文完整，細節仍有疑義</td><td>逐頁查核與修改說明</td></tr>
+</table>
+<p>我原本以為現在的學生是 AI 世代，應該很會使用 AI，實際上並非如此。如何好好提問、如何確認 AI 的資料、如何驗證資料是否合用，都需要訓練。與其限制學生，不如引導他們好好使用；核心是讓資料、推論與修訂的過程看得見：這個判斷，依據是什麼？又是如何修訂的？</p>
+<p>課程結束後，也坦白檢視了幾項嘗試的效果：</p>
+<ul>
+<li>QR Code 點名：後來放棄了。用 QR Code 點名，最後我竟認不得學生；改回傳統的簽到之後，看著學生的簽名，也順便認識學生。學生走進教室簽名，有一種溫度與儀式感。</li>
+<li>引導式 AI 助教：看起來很美好，實際使用率卻不高。學生覺得它冰冷，寧願去問同學或真人助教；若只是要完成學習單，他們也可能直接去問其他 AI。</li>
+<li>語音轉重點筆記：評價還不錯，但多數學生課後不太複習；對缺課的學生最有幫助。還有一個延伸用法：把課堂重點連同今年 8 月發布的一份 AI 與高等教育指引一起交給 AI，請它針對研究生的研究主題提出建議，讓筆記成為自主學習的線索。</li>
+</ul>
+<h3>六、回饋的解讀界線</h3>
+<p>期末以問卷收集學生的回饋，有效問卷 30 份。平常就有使用 AI 的學生，回饋普遍正面；不太使用 AI，或本身對技術較排斥的文史背景學生，回饋相對較低。</p>
+<p>解讀這些回饋時，有三個界線需要留意：問卷反映的是使用感受；分組之間的差異，需要考慮其他條件；學習成效，仍須另行驗證。如何增加人與人之間的互動與溫度，讓學生有更多回饋，仍是我在思考的事。</p>
+<h3>七、另一門課：實習課的知識庫</h3>
+<p>另一門課是產業實習，至今已帶了約五年。在我們系上，實習與專題二選一，兩者都作為畢業前的總結性評量；不少學生不打算繼續讀研究所，實習是很好的選擇。</p>
+<p>這門課完全建立在 Notion 上：如何選擇實習單位、實習的重點、性騷擾防治的說明、安全溝通事項、說明會與工作坊的資料，以及每一次訪視的紀錄。另外也用 GIS 做了一個實習單位的儀表板，這幾年的實習單位遍布全臺各地，點下去就能看到單位的介紹與照片。</p>
+<p>AI 在這門課中幫了很大的忙。把訪視紀錄與學生的實習心得交給 AI，請它以專業記者的角度撰寫報導，每學期都能整理成一本實習報導手冊；也請 AI 分析今年申請到的實習單位有哪些類型、各自需要留意什麼，在行前就先提醒學生。這門課也有一個原則：實習單位必須有督導，也就是會交辦任務、提醒注意事項的實習主管。曾有學生想去寺廟當廟工，我請他先找到一位資深的師傅擔任督導，才能列入考慮。</p>
+<h3>結語：從教學目標出發，持續修訂</h3>
+<p>教材、助教、實察與成果，形成一套教學安排；AI 在其中協助整理教材與調整表達、支持提問與實察準備、整理作品並回顧問題。但它不是萬能的，有些嘗試效果不佳，有些時候必須刻意放下。心得是：從教學目標出發，透過觀察與回饋，持續修訂。</p>
+<h3>參考資料</h3>
+<ul>
+<li>Sharma, M., Tong, M., Korbak, T., et al. (2024). Towards understanding sycophancy in language models. International Conference on Learning Representations (ICLR 2024).</li>
+</ul>
+</div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= CHAPTER 3 ================= -->
+<section class="chapter" id="ch3">
+  <div class="wrap">
+    <header class="chap-head reveal">
+      <div class="chap-no">03</div>
+      <div class="chap-kicker">第三篇・單元 2、3、4</div>
+      <h2>地方知識的數位轉譯：鄉志 GPT、防災製圖與解說員培力</h2>
+      <div>
+        <p class="chap-lead">做觀光導覽，要理解景點，也要理解景點所處的地方脈絡。三個案例的共同點：讓地方研究更容易使用，也讓應用保有依據。</p>
+        <div class="chap-meta"><span class="pill">對應投影片 p.15–37</span><span class="pill">全文約 12 分鐘</span></div>
+      </div>
+    </header>
+
+    <div class="takeaways reveal">
+      <div class="take"><div class="k">鄉志 GPT</div><p>有來源標示，<strong>仍需要核對回答與原文</strong>。要把「鄉志記載」「網路資料」與「推論」分清楚。</p></div>
+      <div class="take"><div class="k">防災製圖</div><p><strong>AI 放大操作能力，專業支撐資料與判讀。</strong>潛勢情境不等於即時災況。</p></div>
+      <div class="take"><div class="k">解說員培力</div><p><strong>AI 放大表達與製作能力，場域專業持續引導內容。</strong>平台帳號由解說員擁有。</p></div>
+    </div>
+
+    <!-- Unit 2 -->
+    <div class="block reveal" id="ch3-gazetteer">
+      <h3><span class="idx">單元 2</span>同一份地方研究，三種使用入口</h3>
+      <p class="desc">郭老師參與《吉安鄉志》續修（共十篇，負責其中三篇），完成後再設計三種入口。三者的共同基礎都是鄉志的編纂與研究成果，最後都要回到鄉志的依據。</p>
+      <div class="res">
+        <a href="https://jianlib.ebook.hyread.com.tw/searchList.jsp?search_field=FullText&amp;search_input=%E7%BA%8C%E4%BF%AE%E5%90%89%E5%AE%89%E9%84%89%E5%BF%97" target="_blank" rel="noopener"><span class="t">入口 1｜電子書</span><b>完整閱讀</b><span>已上架公共圖書館系統，保留篇章與研究脈絡。</span></a>
+        <a href="https://storymaps.arcgis.com/collections/3dbb58d85ea748329ade74cf3d0f178d" target="_blank" rel="noopener"><span class="t">入口 2｜簡明版故事地圖</span><b>摘要與空間導讀</b><span>各篇章摘要結合精選圖表與地圖，並提供高解析度圖片下載。</span></a>
+        <a href="https://chatgpt.com/g/g-68c2c9233bc08191b677bbcaf21cd3c6-ji-an-xiang-zhi-gpt" target="_blank" rel="noopener"><span class="t">入口 3｜吉安鄉志 GPT</span><b>由問題進入資料</b><span>結合生成式 AI 的知識庫應用，透過提問整理地方知識。</span></a>
+      </div>
+      <div class="callout"><p><b>建知識庫的提醒：</b>不要直接把一般 PDF 交給 AI——它不一定會讀完，可能只抓開頭、結尾或標題，回答就容易出現幻覺。比較好的做法是提供原始文字檔或 Markdown，並先拆掉占容量的圖表。</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">檢核</span>一次問答，如何回到鄉志核對？</h3>
+      <p class="desc">提問示例：「吉野官營移民村何時設置？背景為何？」</p>
+      <ul class="flow">
+        <li><b>提問</b><span>確認問題的範圍</span></li>
+        <li><b>檢視回答</b><span>圈出年代、地點與核心說法</span></li>
+        <li><b>回到鄉志</b><span>對照篇章、原文與情境</span></li>
+      </ul>
+      <div class="grid-3" style="margin-top:16px">
+        <div class="card"><b>來源是否對應？</b><p style="font-size:14px;color:var(--ink-2)">例如「民宿」同時出現在觀光篇與產業篇，不同作者的數據與觀點可能不同。</p></div>
+        <div class="card"><b>年份與地方情境是否一致？</b><p style="font-size:14px;color:var(--ink-2)">鄉志沒有或需要更新的資料，才上網搜尋。</p></div>
+        <div class="card"><b>記載與推論是否分清？</b><p style="font-size:14px;color:var(--ink-2)">GPT 被要求先說明根據哪一篇、哪一部分。</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">互動</span>L1–L4：這個工具能處理到哪裡？</h3>
+      <p class="desc">類似自動駕駛分級的概念，每級 9 題、共 36 題。<b>能做到的要做對；做不到的，只要清楚說明限制與做法，同樣給分；</b>出現幻覺或資料交代不清則扣分。點選各級看題目與結果。</p>
+      <div class="ladder" data-ladder>
+        <div class="rungs" role="tablist">
+          <button class="rung" role="tab" aria-selected="true" data-i="0"><span class="lv">L1</span><span><b>事實檢索</b><small>整理事實、名錄與分類</small></span></button>
+          <button class="rung" role="tab" aria-selected="false" data-i="1"><span class="lv">L2</span><span><b>跨篇章整合</b><small>連結資料、差異與趨勢</small></span></button>
+          <button class="rung" role="tab" aria-selected="false" data-i="2"><span class="lv">L3</span><span><b>地方脈絡推理</b><small>依地方資料解釋與判斷</small></span></button>
+          <button class="rung" role="tab" aria-selected="false" data-i="3"><span class="lv">L4</span><span><b>空間決策支援</b><small>資料需求、方法與協作安排</small></span></button>
+        </div>
+        <div class="view" aria-live="polite">
+          <div class="panel" data-p="0"><span class="chip terra">L1 事實檢索</span><p class="q">吉安有哪些文化資產？</p><p>表現非常好，甚至能指出<b>不同作者在同一件事上的數據差異</b>。</p></div>
+          <div class="panel" data-p="1" hidden><span class="chip terra">L2 跨篇章整合</span><p class="q">文化資產如何連結觀光？</p><p>跨篇章整合後，寫出的論述相當完整。</p></div>
+          <div class="panel" data-p="2" hidden><span class="chip terra">L3 地方脈絡推理</span><p class="q">民宿增加等於地方創生成功？</p><p>能清楚解釋<b>為什麼民宿增加不等於地方創生成功</b>。</p></div>
+          <div class="panel" data-p="3" hidden><span class="chip terra">L4 空間決策支援</span><p class="q">半日單車遊程需要哪些分析？</p><p>L4 評估的是能否說清楚方法與分工，<b>不要求實際 GIS 運算</b>。它整理出三類必要的資料：</p>
+            <div class="three"><div><b>鄉志</b>文化資源與地方意義：候選景點、歷史與故事</div><div><b>GIS</b>空間可行性：精確座標、路網、距離與坡度</div><div><b>現勘</b>安全與體驗條件：道路安全、開放時間與停留安排</div></div>
+            <div class="callout" style="margin-bottom:0"><p>候選文化遊程，不等於已驗證的自行車路線。這也成為後來規劃單車走讀的出發點（見第四篇）。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit 3 -->
+    <div class="block reveal" id="ch3-disaster">
+      <h3><span class="idx">單元 3</span>防災故事地圖：從讀者的問題安排資訊</h3>
+      <p class="desc">臺灣從中央到地方的防災資訊與平台非常多，多到連參與計畫的團隊都消化不了；社區的防災避難圖則往往老舊、仰賴外部廠商更新。因應的做法，是用自己既有的 GIS 與故事地圖能力，協助資訊轉譯。</p>
+      <div class="grid-3">
+        <div class="card"><div class="tagline">原則 01</div><b>把事件、地形與聚落放在一起理解</b></div>
+        <div class="card"><div class="tagline">原則 02</div><b>從使用者需要的問題安排內容</b></div>
+        <div class="card"><div class="tagline">原則 03</div><b>讓地圖與文字相互說明</b></div>
+      </div>
+      <div class="res" style="grid-template-columns:1fr;margin-top:16px">
+        <a href="https://storymaps.arcgis.com/collections/54779cf3c8314073b1edb6115bc9a9a0" target="_blank" rel="noopener"><span class="t">東華大學強韌防災團隊｜故事地圖系列（共九篇）</span><b>馬太鞍溪堰塞湖應變及監測圖資</b><span>2025 年 9 月 23 日堰塞湖溢流後製作，整合會議資料、監測影像、無人機三維模型、溪流百年地圖變遷與災害當天的即時影像與通報點位，附英文說明。系列首頁註明：本區為監測概況說明；如需立即行動建議，請查看光復鄉公所官方粉絲專頁。</span></a>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">實作</span>請 AI 協助 QGIS 製圖：光復鄉淹水潛勢與避難場所 A3 主題圖</h3>
+      <ul class="flow">
+        <li><b>提供資料與需求</b><span>GeoPackage 圖資與相關檔案，說明範圍、主題與用途</span></li>
+        <li><b>協作完成製圖</b><span>AI 讀取圖層與專案設定，協助設定符號與版面</span></li>
+        <li><b>保留可修改成果</b><span>主題圖＋可繼續編輯的 QGIS 專案</span></li>
+      </ul>
+      <p class="hint" style="margin-top:20px">地圖完成後的檢查清單｜試著逐項勾選</p>
+      <div class="checklist" id="mapCheck">
+        <fieldset><legend>界線與地名</legend>
+          <label><input type="checkbox"><span>村界是否清楚？</span></label>
+          <label><input type="checkbox"><span>村名是否完整、可辨認？</span></label></fieldset>
+        <fieldset><legend>圖例與情境</legend>
+          <label><input type="checkbox"><span>符號與資料是否對應？</span></label>
+          <label><input type="checkbox"><span>情境與單位是否說明？</span></label></fieldset>
+        <fieldset><legend>版面與閱讀</legend>
+          <label><input type="checkbox"><span>文字、圖例是否易讀？</span></label>
+          <label><input type="checkbox"><span>列印尺寸是否合適？</span></label></fieldset>
+      </div>
+      <div class="check-status" id="checkStatus" aria-live="polite">已檢查 <b>0</b> / 6 項<div class="meter"><i></i></div></div>
+      <div class="grid-3" style="margin-top:20px">
+        <div class="card"><div class="tagline">專業者要做的事 1</div><b>掌握資料</b><p style="font-size:14px;color:var(--ink-2)">來源、欄位、年份與座標</p></div>
+        <div class="card"><div class="tagline">專業者要做的事 2</div><b>理解情境</b><p style="font-size:14px;color:var(--ink-2)">資料可以支持哪些判斷？</p></div>
+        <div class="card"><div class="tagline">專業者要做的事 3</div><b>確認使用</b><p style="font-size:14px;color:var(--ink-2)">成果如何被使用與更新？</p></div>
+      </div>
+      <p class="quote">AI 執行製圖，專業者掌握資料與判讀。<span class="qe">」</span><cite>投影片 p.29｜本案例修訂重點：強化村界、補齊村名</cite></p>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">社區</span>土地公帶路：把地方記憶，畫成防災的力量</h3>
+      <p class="desc">災後與光復鄉大全村社區合作辦理工作坊。先在 GIS 製作歷史地圖底稿，再請 AI 設計版面、繪製插圖，還設計了一位「土地公」角色帶讀者讀懂百年地景。</p>
+      <div class="tline">
+        <div class="tpt"><span class="yr">1904</span><b>土地公帶路，讀懂百年地景</b><span>臺灣堡圖（1921 年地名改正）對照今日大全村</span></div>
+        <div class="tpt"><span class="yr">1939</span><b>糖廠牽起的鐵道風景</b><span>上大和地區地形圖，搭配花蓮糖業百年時間軸</span></div>
+        <div class="tpt"><span class="yr">1945</span><b>糖廠旁的戰爭地景</b><span>空照影像呈現上大和飛行場等戰時地景</span></div>
+      </div>
+      <div class="card" style="margin-top:22px">
+        <div class="tagline">工作坊三組</div>
+        <p style="font-size:15px;margin-top:6px">糖廠老員工訪談（從生產與用水銜接淹水記憶）、長期居民座談（從低窪生活區提出避難疑問）、社區核心幹部討論（把防災需求連結文化保存）。參與者用三種顏色在地圖上標示：</p>
+        <div class="dots"><span class="d1">社區重要點</span><span class="d2">防災注意點</span><span class="d3">發展潛力點</span></div>
+      </div>
+    </div>
+
+    <!-- Unit 4 -->
+    <div class="block reveal" id="ch3-taroko">
+      <h3><span class="idx">單元 4</span>太魯閣解說員培力：從現地經驗出發</h3>
+      <p class="desc">前面多是自己動手；這裡則是引導他人運用 AI。6 位委外解說員參與，分成四個環節：從現地經驗出發 → 轉譯與組織內容 → 選擇合適的媒材 → 共創、查核與修訂。</p>
+      <div class="tri">
+        <div class="card"><div class="ic">🥾</div><h4>解說員</h4><p style="font-size:14.5px;color:var(--ink-2)">場域知識、遊客需求與帶領經驗；負責內容判讀</p></div>
+        <div class="card"><div class="ic">🧭</div><h4>郭老師的引導</h4><p style="font-size:14.5px;color:var(--ink-2)">整理主題、討論轉譯與呈現方式</p></div>
+        <div class="card"><div class="ic">🗺️</div><h4>AI 與故事地圖工具</h4><p style="font-size:14.5px;color:var(--ink-2)">協助文本、圖像與平台製作</p></div>
+      </div>
+      <div class="tri-center"><span>共同製作與修訂</span></div>
+
+      <h4 style="margin:32px 0 6px;font-size:19px">現場說得清楚，如何轉成離開現場也能讀懂的內容？</h4>
+      <ul class="flow">
+        <li><b>現場解說</b><span>指認物件，隨反應補充</span></li>
+        <li><b>內容轉譯</b><span>補上背景、圖說與觀察線索</span></li>
+        <li><b>數位閱讀</b><span>保留解說特色，調整閱讀順序</span></li>
+      </ul>
+      <div class="callout gold"><p>轉譯時不斷問：想讓讀者理解什麼？需要哪張圖？哪些內容要分段？</p></div>
+
+      <h4 style="margin:32px 0 6px;font-size:19px">AI 圖像，補充現場不容易看見的過程</h4>
+      <p class="hint">以落葉分解為例｜按「播放過程」</p>
+      <div class="process" id="leaf">
+        <div class="stage"><div class="e">🍂</div><b>落葉</b><small>現地可以觀察到</small></div><span class="arr">→</span>
+        <div class="stage"><div class="e">🍄</div><b>分解作用</b><small>過程很難直接看見</small></div><span class="arr">→</span>
+        <div class="stage"><div class="e">🌱</div><b>養分回到土壤</b><small>以 AI 概念圖協助說明</small></div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="btn btn-ghost" id="leafPlay" style="padding:8px 18px;font-size:14px">▶ 播放過程</button><span style="font-size:14px;color:var(--ink-2)">流程：確認知識點 → 生成與選用 → 專業核對與修正。概念圖只協助說明過程，<b>並非現地的生態紀錄</b>。</span></div>
+      <p class="quote">先決定要說明什麼，再用圖像協助理解。<span class="qe">」</span><cite>投影片 p.35</cite></p>
+
+      <div class="res" style="grid-template-columns:1fr">
+        <a href="https://storymaps.arcgis.com/collections/ccc0e55453cb41d5b42ae1f48b7066ec" target="_blank" rel="noopener"><span class="t">太魯閣國家公園管理處｜故事地圖（含英文、日文版）</span><b>走讀太魯閣台地：一座會說故事的自然教室</b><span>〈大自然小偵探〉〈一人公司獨居蜂〉〈山漆樹上的皮卡丘〉〈山林中的天梯步道〉……也有解說員把立霧溪比喻成女神，用插畫講述地景形成。步道解說站設有 QR Code，掃描即可進入。</span></a>
+      </div>
+      <div class="callout sage"><p>平台帳號由解說員擁有——他們是作者，可以自己維護、更新與推廣，不必像過去委外開發的 App 每次更新都要再找經費。颱風或封園時，也能在環境教育教室用故事地圖上互動課程。（使用者端成效仍待評估。）</p></div>
+    </div>
+
+    <div class="block">
+      <div class="strip-head"><h4>本篇對應投影片（單元 2–4）</h4><span class="hint" style="margin:0">點圖放大</span></div>
+      <div class="strip" data-slides="15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37"></div>
+    </div>
+
+    <details class="fulltext" id="full-3">
+      <summary>閱讀第三篇全文<span class="rt">約 12 分鐘</span></summary>
+      <div class="prose">
+<p class="byline">國立東華大學臺灣文化學系　郭俊麟副教授　jinlin@gms.ndhu.edu.tw</p>
+<h3>前言：地方志，是理解地方的資料與素材</h3>
+<p>做觀光導覽，要理解景點，也要理解景點所處的地方脈絡。地方志正是理解地方最重要的資料與素材之一。它的內容涵蓋自然環境、歷史脈絡與地方生活，形式包括訪談、文獻、圖像與地圖。對觀光教育而言，地方志能幫助我們建立背景、提出觀察問題；對在地體驗而言，它能幫助我們發展主題、選點與解說素材。使用時則要留意它的編纂年代、範圍與觀點。</p>
+<p>本文分享三個案例：吉安鄉志的數位轉譯與檢核、防災故事地圖與 AI 協作製圖，以及太魯閣解說員的培力與數位敘事共創。三者的共同點，是讓地方研究更容易使用，也讓應用保有依據。</p>
+<h3>一、同一份地方研究，三種使用入口</h3>
+<p>我參與了《吉安鄉志》的續修。這部鄉志共十篇，我負責其中三篇，另外有八位作者分別撰寫。完成之後，再為它設計了三種使用入口：</p>
+<table>
+<tr><th><strong>入口</strong></th><th><strong>功能</strong></th><th><strong>特色</strong></th></tr>
+<tr><td>電子書</td><td>完整閱讀</td><td>已上架全國公共圖書館系統，保留篇章與研究脈絡</td></tr>
+<tr><td>簡明版故事地圖</td><td>摘要與空間導讀</td><td>提供各篇章摘要，結合精選圖表與地圖</td></tr>
+<tr><td>吉安鄉志 GPT</td><td>由問題進入資料</td><td>結合生成式 AI 的知識庫應用，透過提問整理地方知識</td></tr>
+</table>
+<p>三者的共同基礎，是地方志的編纂與研究成果；不同形式相互補充，最後都要回到鄉志的依據。簡明版故事地圖也提供高解析度的圖片，想做導覽或教學的人可以直接下載使用。</p>
+<p>建立這類知識庫，有一個重要的提醒：不要直接把一般的 PDF 檔交給 AI。AI 不一定會把整份 PDF 讀完，可能只抓了開頭、結尾或標題，回答時就容易出現幻覺。比較好的做法，是提供當初撰寫的原始文字檔，或轉成 Markdown 格式，並先把占用大量容量的圖表拆掉，作為知識的基礎。</p>
+<h3>二、一次問答，如何回到鄉志核對？</h3>
+<p>設定鄉志 GPT 時，給了它一套基本的回答準則：回答時要先說明根據的是鄉志的哪一篇、哪一部分。例如「民宿」同時出現在觀光篇與產業篇，不同作者的數據與觀點可能不同，要分別說明來源。鄉志裡沒有的內容，或需要比鄉志更新的資料，才上網搜尋；而且要把「鄉志的記載」「網路上的資料」與「推論」分清楚。</p>
+<p>使用者在檢視回答時，也有一套流程。以「吉野官營移民村何時設置？背景為何？」這個問題為例：</p>
+<ol>
+<li>提問：確認問題的範圍。</li>
+<li>檢視回答：圈出年代、地點與核心說法。</li>
+<li>回到鄉志：對照篇章、原文與情境。</li>
+</ol>
+<p>回顧時有三個解讀界線：來源是否對應？年份與地方情境是否一致？記載與推論是否分清？即使回答有來源標示，仍需要核對回答與原文。</p>
+<h3>三、L1 到 L4：檢查工具能處理到哪裡</h3>
+<p>為了解它的能力，設計了一套任務分級，類似自動駕駛的分級概念，每級 9 題、共 36 題：</p>
+<table>
+<tr><th><strong>層級</strong></th><th><strong>任務</strong></th><th><strong>題目示例</strong></th></tr>
+<tr><td>L1 事實檢索</td><td>整理事實、名錄與分類</td><td>吉安有哪些文化資產？</td></tr>
+<tr><td>L2 跨篇章整合</td><td>連結資料、差異與趨勢</td><td>文化資產如何連結觀光？</td></tr>
+<tr><td>L3 地方脈絡推理</td><td>依地方資料解釋與判斷</td><td>民宿增加等於地方創生成功？</td></tr>
+<tr><td>L4 空間決策支援</td><td>資料需求、方法與協作安排</td><td>半日單車遊程需要哪些分析？</td></tr>
+</table>
+<p>評分的標準是：能做到的要做對；做不到的，只要能清楚說明限制與應該怎麼做，同樣給分；若出現幻覺、資料交代不清，就扣分。需要特別說明的是，L4 評估的是它能否說清楚方法與分工，並不要求它實際進行 GIS 運算。</p>
+<p>結果讓我相當驚訝，它的表現非常好。在事實檢索上，它甚至能指出不同作者在同一件事上的數據差異；在跨篇章整合上，它寫出的論述相當完整；在地方脈絡推理上，它也能清楚解釋為什麼民宿增加不等於地方創生成功。</p>
+<p>以 L4 的「半日自行車慢旅行規劃」為例，它的回答整理出三類必要的資料：</p>
+<ul>
+<li>鄉志：文化資源與地方意義，也就是候選景點、歷史與故事。</li>
+<li>GIS：空間可行性，包括精確座標、路網、距離與坡度。</li>
+<li>現勘：安全與體驗條件，包括道路安全、開放時間與停留安排。</li>
+</ul>
+<p>要提醒的是，候選的文化遊程，並不等於已經驗證的自行車路線，仍要結合地方知識、空間分析與現地確認。以上是測試回答的重點整理，並非已完成的路網分析；這也成為我後來規劃單車走讀的出發點（見第四篇）。</p>
+<h3>四、防災故事地圖：從讀者的問題安排資訊</h3>
+<p>近年我擔任學校防災團隊的共同主持人，負責資訊的部分，觀察到一個現象：臺灣從中央到地方，防災相關的資訊與平台非常多，多到連參與計畫的團隊都消化不了，更何況第一線的公務人員與社區民眾。另一方面，社區中的防災避難圖往往相當老舊，過去仰賴外部的委託廠商更新，在地單位缺乏自主更新的能力。</p>
+<p>因應的做法，是用自己既有的能力，也就是 GIS 與故事地圖的製作，來協助資訊的轉譯。組織防災故事地圖時，依三個原則，從讀者的問題安排資訊的順序：</p>
+<ol>
+<li>把事件、地形與聚落放在一起理解。</li>
+<li>從使用者需要的問題安排內容。</li>
+<li>讓地圖與文字相互說明。</li>
+</ol>
+<p>以 2025 年 9 月 23 日馬太鞍溪堰塞湖溢流造成光復鄉嚴重災情為例，我所屬的東華大學強韌防災團隊製作了「馬太鞍溪堰塞湖應變及監測圖資」故事地圖系列，共九篇，包括〈走讀馬太鞍溪：從地景到生活記憶〉、〈讀地圖學河流：馬太鞍溪的百年變遷與防災啟示〉、〈馬太鞍溪流域人文地圖〉、堰塞湖警戒區概況、上下兩篇的監測紀實、避難疏散地圖、光復鄉易成孤島防災地圖，以及林業保育署的監控面板。內容整合了會議資料、各機關的監測影像、無人機建立的三維模型、溪流的百年地圖變遷，以及災害當天在社群平台上流傳的即時影像與通報點位，並附有英文說明。其中許多資訊的篩選與整理，是透過與 AI 協作完成的。</p>
+<p>這類故事地圖也需要清楚定位。系列首頁明確註明：本區為監測概況說明；如需立即行動建議，請查看光復鄉公所的官方粉絲專頁。數位呈現要從地方與使用情境出發，並確認資料代表的時間與條件。</p>
+<h3>五、從既有圖資出發，請 AI 協助 QGIS 製圖</h3>
+<p>在光復鄉的另一個實作案例中，請 AI 協助製作「光復鄉淹水潛勢與避難場所 A3 主題圖」。流程分成三步：</p>
+<ol>
+<li>提供資料與需求：交出 GeoPackage 圖資與相關檔案，說明範圍、主題與用途。</li>
+<li>協作完成製圖：AI 讀取圖層與專案設定，協助設定符號與版面。</li>
+<li>保留可修改的成果：產出主題圖，以及可以繼續編輯的 QGIS 專案。</li>
+</ol>
+<p>協作的起點，是整理好的資料與清楚的需求；也要注意 GeoPackage 仍可能連結外部檔案，交付時要一併確認。</p>
+<p>地圖完成後，會從三個面向檢查需要修改的地方：</p>
+<table>
+<tr><th><strong>面向</strong></th><th><strong>檢查問題</strong></th></tr>
+<tr><td>界線與地名</td><td>村界是否清楚？村名是否完整、可辨認？</td></tr>
+<tr><td>圖例與情境</td><td>符號與資料是否對應？情境與單位是否說明？</td></tr>
+<tr><td>版面與閱讀</td><td>文字、圖例是否易讀？列印尺寸是否合適？</td></tr>
+</table>
+<p>以這個案例來說，修訂重點是強化村界、補齊村名；這些修訂，來自我對地圖用途的判斷。</p>
+<p>這段經驗可以歸納為「AI 執行製圖，專業者掌握資料與判讀」，並具體說明專業者要做的三件事：掌握資料（來源、欄位、年份與座標）、理解情境（資料可以支持哪些判斷？），以及確認使用（成果如何被使用與更新？）。從這個案例，也看到三條必須說清楚的界線：</p>
+<ul>
+<li>潛勢情境，不等於即時災況。</li>
+<li>場所清冊，不等於即時開設。</li>
+<li>製圖成果，不等於疏散指示。</li>
+</ul>
+<p>此外，圖資中的情境設定與深度單位，仍待原始說明確認。結論是：AI 放大操作能力，專業支撐資料與判讀。</p>
+<h3>六、把地方記憶，畫成防災的力量</h3>
+<p>災後，我與光復鄉大全村的社區合作辦理工作坊。在工作坊之前，先以「土地公帶路」為主軸，製作了一系列歷史地圖，帶居民認識地方：</p>
+<ul>
+<li>〈土地公帶路，讀懂百年地景〉：以 1904 年的臺灣堡圖（1921 年地名改正）為底本，對照今日的大全村。</li>
+<li>〈糖廠牽起的鐵道風景〉：以 1939 年上大和地區的地形圖（今大全村周邊），搭配花蓮糖業的百年發展時間軸，呈現糖廠與鐵道的關係。</li>
+<li>〈糖廠旁的戰爭地景〉：以 1945 年的空照影像，呈現上大和飛行場等戰時地景。</li>
+</ul>
+<p>這些地圖的底稿在 GIS 中製作，再交給 AI 協助設計版面、繪製插圖，還請 AI 設計了一位「土地公」角色，帶讀者讀懂百年的地景。</p>
+<p>工作坊分成三組進行：糖廠老員工訪談，從生產與用水銜接淹水的記憶；長期居民座談，從低窪的生活區提出避難的疑問；社區核心幹部討論，把防災需求連結到文化保存的構想。參與者用三種顏色在地圖上標示「社區重要點」「防災注意點」與「發展潛力點」。這些成果彙整為〈把地方記憶，畫成防災的力量〉，也放在社區中展示，讓大家一起思考災後重建如何回到社區既有的文化與導覽。</p>
+<h3>七、太魯閣解說員培力：從現地經驗出發</h3>
+<p>前面的案例多是我自己動手完成的；另一種情況，則是引導其他人運用 AI。我擔任國家公園的委員，協助培力解說員。這項培力有 6 位委外解說員參與，分成四個環節：</p>
+<ol>
+<li>從現地經驗出發：解說員的知識與觀察。</li>
+<li>轉譯與組織內容：文本、步道節點與主題。</li>
+<li>選擇合適的媒材：照片、AI 圖像與地圖。</li>
+<li>共創、查核與修訂：場域專業持續參與。</li>
+</ol>
+<p>三方各有分工：解說員帶來場域知識、遊客需求與帶領經驗；我負責引導，整理主題、討論轉譯與呈現方式；數位工具則協助文本、圖像與平台製作。數位工具，需要接上解說員既有的累積。</p>
+<h3>八、現場說得清楚，如何轉成離開現場也能讀懂的內容？</h3>
+<p>現場的解說可以指認物件、隨聽眾的反應補充；轉成數位內容時，則要補上背景、圖說與觀察線索，再保留解說的特色、調整閱讀的順序。這個轉譯過程，要不斷問三個問題：想讓讀者理解什麼？需要哪張圖？哪些內容要分段？目標是把現場經驗，整理成能獨立閱讀的內容。這也呼應解說學的經典觀點：好的解說不只是傳遞資訊，而是引發理解與連結（Tilden, 1957）。</p>
+<p>數位敘事的骨架，由步道節點與主題模組構成。以太魯閣台地為例，三個主題模組是：</p>
+<ul>
+<li>森林觀察與林下生態：由可見的線索理解棲地。</li>
+<li>落葉循環與分解作用：由地表觀察理解生態過程。</li>
+<li>太魯閣台地地景形成：由局部觀察延伸至地景尺度。</li>
+</ul>
+<p>讓線上的理解，可以回到現地觀察。</p>
+<p>AI 圖像的角色，是補充現場不容易看見的過程。以落葉分解為例，現地可以觀察到落葉，但「落葉→分解作用→養分回到土壤」的過程很難直接看見，就可以用 AI 生成概念圖協助說明。流程是先確認知識點，再生成與選用圖像，最後由專業者核對與修正；這類概念圖只是協助說明過程，並非現地的生態紀錄。原則是：先決定要說明什麼，再用圖像協助理解。</p>
+<p>不同的媒材，各自承擔清楚的解說任務：照片協助辨識現場，文字與概念圖補充背景與解釋，地圖與節點串聯空間與主題，QR Code 等入口工具連結線上與現地。依主題需求選擇媒材，不必每一頁全部加入。</p>
+<p>這些成果最後彙整為太魯閣國家公園管理處的故事地圖「走讀太魯閣台地：一座會說故事的自然教室」，並提供英文與日文版本。其中包含〈大自然小偵探〉、〈太魯閣台地步道動植物探險記〉、〈一人公司獨居蜂〉、〈山漆樹上的皮卡丘〉、〈山林中的天梯步道〉等篇章；也有解說員把立霧溪比喻成一位女神，用插畫講述地景的形成。部分解說員是中年轉職，過去沒有受過完整的自然科學訓練，但透過 AI，他們能把自己講解的內容做成教材。步道上的解說站也設置了 QR Code，遊客用手機一掃就能進入。</p>
+<h3>九、讓解說員持續參與內容的判讀與修訂</h3>
+<p>這項培力，是一個三方共創的關係：解說員負責場域知識與內容判讀，我負責主題整理與轉譯討論，AI 與故事地圖工具負責文本、圖像與平台製作，三方共同製作與修訂。解說員要能提出主題（從場域知識出發）、選擇表現方式（共同製作與檢查內容），並保留後續責任（查核、標示與更新）。</p>
+<p>因此，平台帳號由解說員擁有，他們是作者，可以自己維護、更新與推廣，不必像過去委託廠商開發的 App，每次更新都要再找一筆經費。遇到颱風或封園時，解說員也能在環境教育教室中，用這些故事地圖進行互動式的課程。結論是：AI 放大表達與製作能力，場域專業持續引導內容。不過，以上是形成過程與設計分析，使用者端的成效仍待評估。</p>
+<h3>結語：讓地方知識可以對話、可以查核</h3>
+<p>從鄉志 GPT、防災製圖到解說員培力，做的事情都是同一件：把地方知識轉譯成更多人能使用的形式。AI 讓這件事變快了，但來源的核對、地圖的判讀與內容的主導權，仍然要留在懂地方的人手上。</p>
+<h3>參考資料</h3>
+<ul>
+<li>公視新聞網. 奔流的馬太鞍之厄：圖解堰塞湖潰壩與撤離始末. https://news.pts.org.tw/presentation/20250923mataian</li>
+<li>Tilden, F. (1957). Interpreting Our Heritage. Chapel Hill: University of North Carolina Press.</li>
+</ul>
+</div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= CHAPTER 4 ================= -->
+<section class="chapter" id="ch4">
+  <div class="wrap">
+    <header class="chap-head reveal">
+      <div class="chap-no">04</div>
+      <div class="chap-kicker">第四篇・單元 5、6</div>
+      <h2>走讀與跨語言導覽：從有聲導覽到 AI 口譯</h2>
+      <div>
+        <p class="chap-lead">同一份地方知識，延伸出多種體驗：一條單車走讀路線，發展成有聲導覽與 3D 互動網頁；一場臺日師生文史導覽，用 AI 進行現場口譯，並以研究方式觀察使用經驗。</p>
+        <div class="chap-meta"><span class="pill">對應投影片 p.38–51</span><span class="pill">全文約 9 分鐘</span></div>
+      </div>
+    </header>
+
+    <div class="takeaways reveal">
+      <div class="take"><div class="k">吉野村</div><p><strong>AI 延伸表達方式，專業決定內容如何被理解。</strong>路線、歷史觀點與素材適切性由人判斷。</p></div>
+      <div class="take"><div class="k">豐田村</div><p>理解效果與降低語言障礙兩項感知表現<strong>平均 4.88／5</strong>；日語自然度與專業詞彙仍需改善。</p></div>
+      <div class="take"><div class="k">狛犬事件</div><p><strong>知道原本要說什麼，才能發現錯誤並重新表達。</strong>懂地方、懂語言的人始終要在場。</p></div>
+    </div>
+
+    <div class="block reveal" id="ch4-yoshino">
+      <h3><span class="idx">單元 5</span>騎遊吉野——走讀吉安百年時光</h3>
+      <p class="desc">吉野村是臺灣最早的官營移民村之一。一場走讀經歷四個製作階段，材料與判斷持續累積，成果形式逐步延伸。點選各階段。</p>
+      <div class="stepper" data-stepper>
+        <ol class="steps" role="tablist">
+          <li><button role="tab" aria-selected="true" data-i="0"><span class="num">1</span>對話選點</button></li>
+          <li><button role="tab" aria-selected="false" data-i="1"><span class="num">2</span>初稿與查核</button></li>
+          <li><button role="tab" aria-selected="false" data-i="2"><span class="num">3</span>行動有聲導覽</button></li>
+          <li><button role="tab" aria-selected="false" data-i="3"><span class="num">4</span>3D 互動探索</button></li>
+        </ol>
+        <div class="step-view" aria-live="polite">
+          <div class="panel" data-p="0"><h4>對話選點</h4><p>先提出主題與條件（想談什麼？適合哪些地點？），再與<a href="#ch3-gazetteer">鄉志 GPT</a> 討論候選地點與彼此的關聯，最後由人工取捨與修訂：回到資料，也考慮現場條件。</p><div class="who"><span class="chip">GPT：協助整理</span><span class="chip terra">我：決定保留與修改</span></div></div>
+          <div class="panel" data-p="1" hidden><h4>初稿與查核｜單站示例：吉野開村記念碑</h4><p>除了解讀碑文，也補入七腳川社族人的歷史脈絡。</p><div class="callout gold"><p>要問的是：哪些人的經驗被記錄？哪些仍需其他資料補充？</p></div></div>
+          <div class="panel" data-p="2" hidden><h4>行動有聲導覽</h4><p>ArcGIS 故事地圖安排站點與閱讀順序；照片與地圖支持現地對照；AI 文字轉語音增加聆聽方式。同一份內容，提供閱讀與聆聽兩種方式。</p><div class="callout"><p>製作語音時要檢查：地名、專有名詞、斷句與語速。</p></div></div>
+          <div class="panel" data-p="3" hidden><h4>3D 互動探索</h4><p>沒有寫任何程式：把 Notion 中各站的照片、簡介、語音檔，以及 Google 地圖記錄的路線軌跡（KML）交給 AI，用文字描述設計構想。第一版約十分鐘完成，再改兩次就成形。最花時間的反而是把網頁公開發布到 GitHub。</p>
+            <div class="grid-2" style="margin-top:10px"><div class="card" style="padding:14px"><b>立體島嶼視圖</b><p style="font-size:14px;color:var(--ink-2)">點選場景、閱讀地方故事。呈現行程意象，<b>非實景三維重建</b>。</p></div><div class="card" style="padding:14px"><b>實際路線視圖</b><p style="font-size:14px;color:var(--ink-2)">依 KML 軌跡呈現地理關係。記錄軌跡<b>不等於已驗證安全的推薦路線</b>。</p></div></div>
+            <p style="margin-top:14px"><a class="btn btn-primary" href="https://storymaps.arcgis.com/frames/530986b35ac84b34b30a8e4b715a7bad" target="_blank" rel="noopener">開啟「騎遊吉野」↗</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="pipeline" style="margin-top:24px"><span>內容依據｜鄉志與現地經驗</span><i>→</i><span>行動導覽｜圖文與語音</span><i>→</i><span>互動探索｜場景與故事</span></div>
+      <p style="text-align:center;font-size:14px;color:var(--ink-3)">三者共享同一個知識基礎；學習與參與的效果仍待觀察。</p>
+    </div>
+
+    <div class="block reveal" id="ch4-toyota">
+      <h3><span class="idx">單元 6</span>豐田村：讓 AI 進入臺日師生的文史導覽</h3>
+      <p class="desc">2026 年 8 月 20 日，花蓮縣壽豐鄉豐田村。原本讓學日文的學生練習現場翻譯，但內容涉及日本文化、戰後歷史等深入主題，學生難以即時翻譯，於是當下改用手機 ChatGPT 語音功能進行口譯。</p>
+      <div class="grid-4">
+        <div class="card"><div class="tagline">講者</div><b>地方文史工作者</b><p style="font-size:14px;color:var(--ink-2)">以中文進行現地解說</p></div>
+        <div class="card"><div class="tagline">口譯</div><b>手機端 ChatGPT 語音</b><p style="font-size:14px;color:var(--ink-2)">即時轉為日語</p></div>
+        <div class="card"><div class="tagline">聽眾</div><b>臺日師生</b><p style="font-size:14px;color:var(--ink-2)">透過無線導覽設備聆聽</p></div>
+        <div class="card" style="background:var(--terra-soft)"><div class="tagline">監測</div><b>郭老師</b><p style="font-size:14px;color:var(--ink-2)">懂日文、熟悉豐田村，負責語言與文史監測，必要時改述</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">研究</span>如何觀察 AI 口譯的使用經驗？</h3>
+      <p class="desc">探索性個案研究，主要實證「中文轉日語」情境。問卷以「重要性—表現分析」（IPA）呈現，輔以事後活動紀錄。</p>
+      <div class="stats" id="ipaStats">
+        <div class="stat"><div class="big" data-count="28">0</div><p>份有效問卷</p></div>
+        <div class="stat"><div class="big" data-count="16">0</div><p>人為主要 IPA 組（自陳日語達母語程度：臺灣教師、日本教師與日本學生）</p></div>
+        <div class="stat"><div class="big"><span data-count="4.88" data-dec="2">0</span><small> / 5</small></div><p>「理解效果」與「降低語言障礙」感知表現平均（各有效 n=16）</p>
+          <div class="bars"><div class="bar">理解效果<div class="track"><i data-w="97.6"></i></div></div><div class="bar">降低語言障礙<div class="track"><i data-w="97.6"></i></div></div></div></div>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card"><div class="tagline">獲得肯定</div><p style="font-size:15px">理解與降低障礙；文化概念與文史脈絡的傳達也獲正向評價。日語程度越高的參與者，評價越正面。</p></div>
+        <div class="card"><div class="tagline">仍需改善</div><p style="font-size:15px">日語自然度、專業詞彙、內容傳達。部分日語仍在學習的學生，因聽不太懂譯文而以為翻得不好。</p></div>
+      </div>
+      <div class="callout"><p><b>解讀界線：</b>依語言能力分組，非國籍分組，也非專業翻譯評鑑。感知表現不等於逐句翻譯準確度或學習提升；部分 IPA 項目接近分界線，只作為改善線索。研究預定於 2026 年 11 月 21 日 TAECT 2026 國際研討會發表。</p></div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">故事</span>狛犬事件：察覺異常之後，如何重新表達？</h3>
+      <p class="desc">導覽中一件讓郭老師印象深刻的事。按「下一步」，一步步重現當時的處理過程（依事後紀錄整理的示意，非現場逐字稿）。</p>
+      <div class="story" id="story">
+        <div class="track" id="storyTrack" aria-live="polite"></div>
+        <div class="ctrl">
+          <button class="btn btn-primary" id="storyNext" style="padding:8px 20px;font-size:15px">下一步 →</button>
+          <button class="btn btn-ghost" id="storyReset" style="padding:8px 18px;font-size:14px">重來</button>
+          <span class="count" id="storyCount">0 / 6</span>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card"><div class="tagline">語言監測</div><b>詞彙與語意</b><p style="font-size:14.5px;color:var(--ink-2)">名詞精準、中日文可直接對應時（例如寺廟主祀神明），翻譯相當準確。</p></div>
+        <div class="card"><div class="tagline">知識監測</div><b>對象與敘事脈絡</b><p style="font-size:14.5px;color:var(--ink-2)">容易出錯的，是有諧音或需要文化背景才能理解的詞。</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">架構</span>準備、口譯、監測、修正與再利用</h3>
+      <p class="desc">現場最常處理的反而是設備：手機過熱、卡頓、輸出異常，大約每二十分鐘需要暫停降溫；口譯用的是自己的手機，也無法拍照或接電話。可靠的使用，需要把工具與工作安排一起考慮。</p>
+      <ul class="flow">
+        <li><b>準備</b><span>任務設定與設備（網路、電力、人工備援）</span></li>
+        <li><b>口譯</b><span>中文解說轉為日語</span></li>
+        <li><b>監測</b><span>語言與文史確認</span></li>
+        <li><b>修正</b><span>改述與現場處置</span></li>
+        <li><b>再利用</b><span>整理成雙語導覽稿、日文學習稿</span></li>
+      </ul>
+      <div class="callout gold"><p>下一步：把這些雙語材料做成語音版故事地圖，讓遊客直接聆聽，導覽者則把更多時間留給討論與問答。術語查核、備援、知識維護與學習效果，仍待擴充與驗證。</p></div>
+    </div>
+
+    <div class="block">
+      <div class="strip-head"><h4>本篇對應投影片（單元 5–6）</h4><span class="hint" style="margin:0">點圖放大</span></div>
+      <div class="strip" data-slides="38,39,40,41,42,43,44,45,46,47,48,49,50,51"></div>
+    </div>
+
+    <details class="fulltext" id="full-4">
+      <summary>閱讀第四篇全文<span class="rt">約 9 分鐘</span></summary>
+      <div class="prose">
+<p class="byline">國立東華大學臺灣文化學系　郭俊麟副教授　jinlin@gms.ndhu.edu.tw</p>
+<h3>前言：同一份地方知識，延伸出多種體驗</h3>
+<p>我每年都會帶學生騎單車，花蓮地大、自行車道多，很適合結合課程辦理走讀活動。本文分享兩個案例：一是把一條單車走讀路線，發展成有聲導覽與三維互動網頁；二是在一場臺日師生的文史導覽中，用 AI 進行現場口譯，並以研究的方式觀察它的使用經驗。</p>
+<h3>一、吉野村：一場走讀，如何發展成多種數位成果？</h3>
+<p>吉安鄉的吉野村，是臺灣最早的官營移民村之一。我規劃的「騎遊吉野——走讀吉安百年時光」，經歷了四個製作階段：</p>
+<ol>
+<li>對話選點：從對話梳理主題與條件，探索適合的候選地點。</li>
+<li>初稿與查核：蒐集地方資料，結合現場觀察，進行內容整理與查核。</li>
+<li>行動有聲導覽：整合圖文、地圖與 AI 語音，製作行動式的有聲導覽。</li>
+<li>3D 互動探索：以三維互動的方式呈現地方意象，提供直觀的場景與路線視圖。</li>
+</ol>
+<p>這些成果依序延伸：對話與筆記（討論選點、整理解說初稿）、行動版故事地圖（閱讀圖文、聆聽有聲導覽），再到 3D 互動網頁（點選場景、探索地方故事）。它們的基礎，都是地方研究、站點資料與現地經驗；材料與判斷持續累積，成果形式逐步延伸。</p>
+<h3>二、與鄉志 GPT 討論選點，建立可以查核的解說初稿</h3>
+<p>選點的過程分成三步：先提出主題與條件（想談什麼？適合哪些地點？），再與第三篇介紹的鄉志 GPT 討論候選地點與彼此的關聯，整理地方背景與解說方向，最後由人工取捨與修訂：回到資料，也考慮現場條件。</p>
+<p>以吉野開村記念碑這一站為例，除了解讀碑文，我也補入了七腳川社族人的歷史脈絡。這裡要問的是：哪些人的經驗被記錄？哪些仍需其他資料補充？GPT 協助整理，但保留與修改哪些內容，由我決定。</p>
+<h3>三、同一份解說，成為手機上的圖文與聲音</h3>
+<p>整理好的解說內容，透過三種方式成為手機上的導覽：</p>
+<ol>
+<li>ArcGIS 故事地圖：安排站點與閱讀順序。</li>
+<li>照片與地圖：支持現地對照。</li>
+<li>AI 文字轉語音：增加聆聽的方式。</li>
+</ol>
+<p>同一份內容，因此同時提供閱讀與聆聽兩種方式，遊客可以用手機進行非同步的導覽。製作語音時，要特別檢查地名、專有名詞、斷句與語速。</p>
+<h3>四、透過 AI 協作，讓走讀構想成為 3D 互動網頁</h3>
+<p>之後，又嘗試把這條路線做成三維的互動網頁「騎遊吉野」，從吉安好客藝術村、吉野開村記念碑等站點出發，串起整條走讀路線。過程中沒有寫任何程式，只是把既有的筆記、站點與軌跡交給 AI，再用文字描述設計構想，與 AI 協作修訂：包括 Notion 中各站的照片、簡介與語音檔，以及在 Google 地圖上記錄的實際路線軌跡（KML）。第一版大約十分鐘就完成了，再修改兩次，就做成了想要的樣子。</p>
+<p>這個網頁有兩種視圖。「立體島嶼」視圖讓使用者點選場景、閱讀地方故事；「實際路線」視圖則依 KML 軌跡呈現站點之間的地理關係。這裡要說明兩件事：立體島嶼呈現的是行程意象，並非實景的三維重建；記錄下來的軌跡，也不等於已經驗證安全的推薦路線。</p>
+<p>過程中有兩個門檻。第一，要先建立知識庫：如果 Notion 裡沒有整理好的解說資料與路線，就沒有素材可以交給 AI。第二，是發布的問題：用 ChatGPT 做出的網頁，使用者必須登入才能看到；為了直接公開，於是請 AI 教我開設 GitHub 的免費帳號，把網頁發布上去，這一步反而花了最多時間。</p>
+<p>整體心得是：地方研究提供內容，AI 協助延伸表達與製作。以吉野開村記念碑為例，同一份材料從「內容依據」（鄉志與現地經驗），延伸到「行動導覽」（圖文與語音），再到「互動探索」（場景與故事），三者共享同一個知識基礎。路線安排、歷史觀點與素材的適切性，則由我判斷。AI 延伸表達方式，專業決定內容如何被理解；至於學習與參與的效果，仍待觀察。</p>
+<h3>五、豐田村：讓 AI 進入臺日師生的文史導覽</h3>
+<p>第二個案例發生在 2026 年 8 月 20 日，地點是花蓮縣壽豐鄉的豐田村。我協助安排一場參訪，由在地的文史工作者為臺灣與日本的師生進行文史導覽。原本的設計，是讓學日文的學生練習現場翻譯；但導覽內容涉及日本文化、戰後的歷史等相當深入的主題，學生很難即時翻譯，於是當下調整做法，改用手機上 ChatGPT 的語音功能進行現場口譯。</p>
+<p>流程是這樣的：地方文史工作者以中文進行現地解說，手機端的 ChatGPT 語音功能即時轉為日語，臺日師生透過無線導覽設備聆聽。我懂日文，也熟悉豐田村，在一旁負責語言與文史的監測，必要時改述。這個安排讓文化內容進入跨語言交流，也保留了人工介入的空間。</p>
+<h3>六、研究如何觀察 AI 口譯的使用經驗？</h3>
+<p>活動之後，以探索性個案研究的方式，觀察參與者的使用經驗。研究主要實證的是「中文轉日語」的口譯情境，資料分成兩類，回答不同層次的問題：</p>
+<ul>
+<li>問卷與開放式回答：了解參與者如何看待 AI 口譯在不同情境中的重要性與使用表現。共有 28 份有效問卷，其中主要的「重要性—表現分析」（Importance-Performance Analysis，IPA）組，是自陳日語達母語程度的 16 人，包含臺灣教師、日本教師與日本學生。IPA 是同時比較「重要程度」與「表現程度」的分析方法（Martilla &amp; James, 1977）。</li>
+<li>事後的活動紀錄：記錄實際的使用情境、協作過程與事件脈絡，補充問卷資料。</li>
+</ul>
+<p>需要說明的是，分組是依語言能力，而不是依國籍，也不是專業的翻譯評鑑。</p>
+<p>結果顯示，在主要 IPA 組中，「理解效果」與「降低語言障礙」兩項的感知表現，平均都是 4.88 分（滿分 5 分，各有效 n=16）；文化概念與文史脈絡的傳達，也獲得正向評價。仍需改善的方向，則是日語的自然度、專業詞彙與內容傳達。解讀時也要留意界線：感知表現，並不等於逐句翻譯的準確度或學習的提升；部分 IPA 項目接近分界線，只作為改善的線索。整體而言，研究肯定本次的效用，也保留改善的方向。這項研究預定於 2026 年 11 月 21 日在臺灣教育傳播暨科技學會（TAECT）2026 年國際研討會發表。</p>
+<p>現場也觀察到，日語程度越高的參與者，評價越正面；反而是部分日語還在學習中的學生，因為聽不太懂翻出來的日文，以為翻得不好。</p>
+<h3>七、狛犬事件：察覺異常之後，如何重新表達？</h3>
+<p>導覽中發生了一件讓我印象深刻的事。導覽者介紹寺廟前的「狛犬」，一種外形像狗的神獸。但 AI 把「狛犬」理解成了「破掉的犬」，以為是一件損壞的文物，接下來的整段脈絡都翻錯了。根據事後紀錄，處理過程可以整理為三步：</p>
+<ol>
+<li>察覺異常：AI 的輸出偏離了原本的文化情境。</li>
+<li>改用概念描述：我一時想不起狛犬的日文說法，便以外形與文化意涵補充輸入，說明它是「長得很像狗的神獸」，AI 隨即理解並正確翻譯。</li>
+<li>後續記錄：事後的紀錄記載了這次翻譯獲得修正。</li>
+</ol>
+<p>這件事可以歸納為兩種監測：語言監測，注意詞彙與語意；知識監測，注意描述的對象與敘事的脈絡。只有知道原本要說什麼，才能發現錯誤，並重新表達。也可以觀察到，當講者使用的名詞精準、中日文可以直接對應時，例如寺廟中的主祀神明，翻譯都相當準確；容易出錯的，是有諧音或需要文化背景才能理解的詞。</p>
+<h3>八、現場可靠性，來自模型、設備與工作安排</h3>
+<p>我原本以為自己需要經常介入翻譯，結果最常需要處理的，反而是設備。已記錄的問題是手機過熱、卡頓與輸出狀態異常；當天氣溫很高，手機長時間開著語音翻譯，大約每二十分鐘就需要暫停使用並降溫，正好讓大家喝口水、休息拍照。另一個問題是，口譯用的是我的手機，導致自己無法拍照、記錄或接電話；下次可能需要準備兩支手機。</p>
+<p>此外，收音、輸出與導覽的節奏，也會影響現場的使用。後續的建議是，事先準備好設備、網路、電力與人工備援；可靠的使用，需要把工具與工作安排一起考慮。需要說明的是，這些事件與處置都依事後紀錄整理，備援是建議，並非全部都已實施；當天也沒有做技術診斷，不能把所有異常都歸因於過熱。</p>
+<h3>九、準備、口譯、監測、修正與再利用</h3>
+<p>根據這次的經驗，依個案提出一個五階段的建議架構：</p>
+<table>
+<tr><th><strong>階段</strong></th><th><strong>工作內容</strong></th></tr>
+<tr><td>準備</td><td>任務設定與設備</td></tr>
+<tr><td>口譯</td><td>中文解說轉為日語</td></tr>
+<tr><td>監測</td><td>語言與文史確認</td></tr>
+<tr><td>修正</td><td>改述與現場處置</td></tr>
+<tr><td>再利用</td><td>事後材料整理</td></tr>
+</table>
+<p>目前已有紀錄的部分，是任務設定、現場介入，以及事後產出的雙語材料：整場口譯的對話都有文字紀錄，事後請 AI 整理成完整的雙語導覽稿與建議稿，甚至做成給學日文的學生使用的在地文化學習稿。下一步，打算把這些材料做成語音版的故事地圖，讓遊客可以直接聆聽，現場的導覽者則可以把更多時間留給討論與問答。</p>
+<p>需要進一步擴充與驗證的，則是術語的查核、備援、知識的維護與學習效果；這些經驗回饋到下一次導覽之後，跨場次的效果也仍待驗證。</p>
+<h3>結語：把現場經驗整理成材料，再持續查核與驗證</h3>
+<p>從單車走讀到 AI 口譯，想說的是：AI 讓地方的文化內容，可以用更多種方式、更多種語言被理解；但在這個過程中，懂地方、懂語言的人始終要在場。AI 支持跨語言交流，專業協助辨識與處理問題；把現場經驗整理成材料，再持續查核與驗證。</p>
+<h3>參考資料</h3>
+<ul>
+<li>Martilla, J. A., &amp; James, J. C. (1977). Importance-performance analysis. Journal of Marketing, 41(1), 77–79.</li>
+</ul>
+</div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= CHAPTER 5 ================= -->
+<section class="chapter" id="ch5">
+  <div class="wrap">
+    <header class="chap-head reveal">
+      <div class="chap-no">05</div>
+      <div class="chap-kicker">第五篇・單元 7 與會後交流</div>
+      <h2>座談：GeoAI、地方與 AI 時代的教師角色</h2>
+      <div>
+        <p class="chap-lead">從已有經驗出發，想像下一步，再逐項驗證。會後，與會者就地方創生、空間資訊、運動觀光與教師角色提問交流。</p>
+        <div class="chap-meta"><span class="pill">對應投影片 p.52–58</span><span class="pill">全文約 10 分鐘</span></div>
+      </div>
+    </header>
+
+    <div class="block reveal">
+      <h3><span class="idx">GeoAI</span>從這些案例出發，如何看待 GeoAI？</h3>
+      <p class="desc">GeoAI 是人工智慧與地理空間資料、方法及技術的結合（參考 Esri 定義）。整合方向是：<b>讓地方提問，能連結知識與空間依據</b>。</p>
+      <div class="grid-3">
+        <div class="card"><div class="tagline">面向 1</div><h4>地方知識</h4><p style="font-size:14.5px;color:var(--ink-2)">研究材料、來源與文化脈絡</p></div>
+        <div class="card"><div class="tagline">面向 2</div><h4>空間資料與分析</h4><p style="font-size:14.5px;color:var(--ink-2)">位置、空間關係與條件</p></div>
+        <div class="card"><div class="tagline">面向 3</div><h4>AI 互動</h4><p style="font-size:14.5px;color:var(--ink-2)">提問、檢索與表達</p></div>
+      </div>
+      <h4 style="margin:28px 0 10px;font-size:18px">GeoAI 的發展脈絡</h4>
+      <div class="evo">
+        <div><div class="ph">過去｜已相當成熟</div><b>遙測影像判釋</b><p>給 AI 衛星影像，偵測地表變遷、找出模式。</p></div>
+        <div><div class="ph">現在｜操作代理</div><b>從「AI 幫 GIS 做事」到「教 AI 使用 GIS」</b><p>AI 學習使用 GIS 軟體：畫圖、找資料、規劃流程與分析。</p></div>
+        <div><div class="ph">下一步</div><b>讓 AI「理解地方」</b><p>同樣是河流與道路，淡水與花蓮的意義不同。防災避難時，有些族人會往教會跑，而不是官方避難所。</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">多模態</span>文字、圖像、語音與位置，可以互相補充</h3>
+      <div class="mm">
+        <div class="card" tabindex="0"><h4>文字<span>脈絡與來源</span></h4><p style="font-size:14.5px;color:var(--ink-2)">背景知識、歷史脈絡與參考來源，幫助理解地方。</p></div>
+        <div class="card" tabindex="0"><h4>圖像<span>物件與觀察線索</span></h4><p style="font-size:14.5px;color:var(--ink-2)">可見的物件、地形地貌與場景細節，作為觀察與推論的線索。</p></div>
+        <div class="mm-center">這是什麼？<br>與這個地方有何關係？</div>
+        <div class="card" tabindex="0"><h4>語音<span>提問與交流</span></h4><p style="font-size:14.5px;color:var(--ink-2)">以口語提出問題、補充想法或描述現場觀察，促進討論。</p></div>
+        <div class="card" tabindex="0"><h4>位置<span>地方與空間資料</span></h4><p style="font-size:14.5px;color:var(--ink-2)">地點的相對位置、周邊環境與空間脈絡。位置是情境資料，可由多個工具共同完成。</p></div>
+      </div>
+      <p style="font-size:14px;color:var(--ink-3);text-align:center;margin-top:10px">整合方向示意，並非已建置的系統。</p>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">構想</span>兩個未來構想（待實作驗證）</h3>
+      <div class="seg" role="tablist" data-tabs="ideas">
+        <button role="tab" aria-selected="true" data-t="idea1">構想一<small>從一張實察照片開始提問</small></button>
+        <button role="tab" aria-selected="false" data-t="idea2">構想二<small>站在地方，連結故事與空間條件</small></button>
+      </div>
+      <div class="panel" id="idea1">
+        <ul class="flow"><li><b>拍照與觀察</b><span>先留下自己的描述</span></li><li><b>提出問題</b><span>說明現象與疑問</span></li><li><b>連結教材</b><span>風化與侵蝕、搬運與沉積、地形特徵與可能成因</span></li><li><b>再觀察與驗證</b><span>比較不同解釋，提出後續問題</span></li></ul>
+        <div class="callout"><p>教師看見學生的提問過程，在概念與資料不足時介入。<b>影像與位置，不能直接證明地景的成因。</b></p></div>
+      </div>
+      <div class="panel" id="idea2" hidden>
+        <ul class="flow"><li><b>確認物件與位置</b><span>影像、位置與人工確認</span></li><li><b>查找地方資料</b><span>可回溯的文獻與來源</span></li><li><b>依語言與需求說明</b><span>文化脈絡與合適表達</span></li><li><b>另行處理路線問題</b><span>有效路網、開放資訊與分析</span></li></ul>
+        <div class="callout"><p>每個環節都要能看見依據、限制與修正方式，並由地方專業者持續參與與確認內容。需整合辨識、檢索、語音與 GIS 等工具及資料。</p></div>
+      </div>
+    </div>
+
+    <div class="block reveal">
+      <h3><span class="idx">總結</span>生成式 AI 如何放大我們既有的專業與能力？</h3>
+      <p class="desc">點選任一列，跳到該案例所在的章節。</p>
+      <div class="tbl-wrap"><table class="tbl matrix">
+        <thead><tr><th>案例</th><th>既有專業</th><th>協作延伸</th></tr></thead>
+        <tbody>
+          <tr data-go="#ch2"><td>課堂</td><td>教材設計與學習引導</td><td>教材整理與助教支持</td></tr>
+          <tr data-go="#ch3-gazetteer"><td>鄉志</td><td>地方研究與考證</td><td>可對話的地方知識</td></tr>
+          <tr data-go="#ch3-disaster"><td>GIS</td><td>圖資管理與製圖判讀</td><td>協作製圖與修訂</td></tr>
+          <tr data-go="#ch3-taroko"><td>培力</td><td>解說經驗與主題整理</td><td>故事地圖共創</td></tr>
+          <tr data-go="#ch4-yoshino"><td>走讀</td><td>路線安排與歷史觀點</td><td>有聲導覽與互動網頁</td></tr>
+          <tr data-go="#ch4-toyota"><td>口譯</td><td>語言與文史監測</td><td>跨語言交流與改述</td></tr>
+        </tbody>
+      </table></div>
+      <div class="pipeline"><span>資料與知識</span><i>→</i><span>表達與製作</span><i>→</i><span>查核與修訂</span></div>
+      <p class="quote">專業提供依據，AI 增加實現方式，判斷持續參與。<span class="qe">」</span><cite>投影片 p.57</cite></p>
+    </div>
+
+    <div class="block reveal" id="ch5-panel">
+      <h3><span class="idx">座談</span>會後交流：四個提問</h3>
+      <p class="desc">展開每一則，看提問與郭老師的回應。</p>
+      <div class="qa">
+        <details>
+          <summary><span class="av">王</span><span><b>產業沒落後，如何用地方創生轉型觀光？</b><small>王進欽老師｜真理大學觀光事業學系</small></span></summary>
+          <div class="ans">
+            <p><span class="label">提問</span>以花蓮豐田的玉石與礦業為例：產業沒落之後，能否透過地方創生轉型為觀光？</p>
+            <p><span class="label">回應</span>首先要看<b>由誰來提案</b>。外部團隊常帶著熱情，但在地社區想法未必相同；也要避免補助結束就消失的「煙火式」活動。可由當地考古博物館擔任空間展示與解說基地，串連考古、南島文化、日治採礦到戰後的脈絡，再結合觀光工廠提供體驗，並思考由誰來講故事。條件湊齊後再由公所或社區提案，大學的角色比較是協助串連。</p>
+            <p>關鍵終究是人。如何培力回到家鄉的<b>「社造二代」</b>承接地方創生與導覽，是目前努力的方向。王老師也分享了澳洲金礦小鎮恢復十九世紀樣貌、發展體驗型觀光的經驗。</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="av">紀</span><span><b>大型語言模型如何理解空間位置？</b><small>紀宗衡主任｜真理大學資訊工程學系</small></span></summary>
+          <div class="ans">
+            <p><span class="label">提問</span>大型語言模型擅長處理文字，但不太理解文字敘述中的空間位置；空間資訊領域有什麼經驗？</p>
+            <p><span class="label">回應</span>這正是空間資訊領域正在處理的課題，國際上開始討論<b>「AI-ready data」</b>——如何提供 AI 讀得懂的空間資料。政府開放資料從地名到門牌點位已相當豐富，關鍵在法規願意開放到什麼程度（涉及國安與治安考量）。<b>防災是最適合檢驗 GeoAI 的議題</b>：高度不確定、與人命直接相關、要求精確，而且災害應變時最需要協助後勤與資訊落地。</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="av">陳</span><span><b>運動觀光可以怎麼應用？</b><small>陳志成院長｜真理大學觀光休閒與運動學院</small></span></summary>
+          <div class="ans">
+            <p><span class="label">回應</span>陳院長指出，舉辦大型國際賽事時，可用類似方式介紹場館、規劃動線，讓國際觀光客與選手更快理解賽事場地與周邊觀光資源。郭老師認為很有意思：花蓮也會舉辦國際賽事，選手在比賽之餘也想體驗在地，如何串連這些體驗、讓外籍選手理解，正是結合運動與觀光可以發揮的地方。</p>
+          </div>
+        </details>
+        <details>
+          <summary><span class="av">林</span><span><b>AI 時代，教師的角色是什麼？</b><small>林孟龍主任｜真理大學觀光事業學系</small></span></summary>
+          <div class="ans">
+            <p><span class="label">提問</span>郭老師的許多工作幾乎不需要助理，多半透過自己與 AI 協作完成；許多基層或中階白領工作可能逐漸受到 AI 影響。在 AI 時代，老師在教室與社會服務中的角色是什麼？</p>
+            <p><span class="label">回應 1</span><b>品味與鑑賞力。</b>老師們經歷了從類比到數位的轉變，AI 強調快速與效率，但很多事需要慢慢看——就像音樂可以串流，仍有人喜歡聽黑膠。最有效率的防災方案不一定最合適，還要考慮地方情感與許多非理性因素。</p>
+            <p><span class="label">回應 2</span><b>整合與跨域。</b>AI 像關在房間裡的大腦，看到的都是被給的資料；人在真實生活中的感知、溫度與人際互動，是 AI 沒有的。</p>
+            <p><span class="label">回應 3</span><b>指揮家。</b>過去要一群人才能演奏交響樂，現在 AI 可以扮演不同樂手，但仍需要一位指揮家決定樂曲如何詮釋、如何打動人心。老師最擅長把事情講清楚，最適合擔任人機協作的設計者；未來的學生也要學會帶領一群各具特色的 AI 一起工作。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="strip-head"><h4>本篇對應投影片（單元 7 與交流）</h4><span class="hint" style="margin:0">點圖放大</span></div>
+      <div class="strip" data-slides="52,53,54,55,56,57,58"></div>
+    </div>
+
+    <details class="fulltext" id="full-5">
+      <summary>閱讀第五篇全文<span class="rt">約 10 分鐘</span></summary>
+      <div class="prose">
+<p><strong>主講人：</strong>國立東華大學臺灣文化學系　郭俊麟副教授　jinlin@gms.ndhu.edu.tw</p>
+<p><strong>與談者：</strong>真理大學觀光事業學系　王進欽老師</p>
+<p class="byline">真理大學資訊工程學系　紀宗衡主任</p>
+<p class="byline">真理大學觀光休閒與運動學院　陳志成院長</p>
+<p class="byline">真理大學觀光事業學系　林孟龍主任</p>
+<h3>前言</h3>
+<p>演講的最後一個單元，郭俊麟老師談到地理空間 AI（GeoAI）與多模態在教學及地方體驗中的展望，並以「從已有經驗出發，想像下一步，再逐項驗證」作為這個單元的基調；會後，多位與會者也就地方創生、空間資訊、運動觀光與教師角色等議題提問交流。本文整理這部分的內容。</p>
+<h3>一、從案例出發，如何看待 GeoAI</h3>
+<p>郭老師參考 Esri 對 GeoAI 的定義，說明 GeoAI 是人工智慧與地理空間資料、方法及技術的結合；學界也有「空間顯性」（spatially explicit）AI 的討論，強調把空間概念與地理脈絡納入 AI 的方法中（Janowicz et al., 2020）。從前面的案例出發，郭老師把它拆成三個面向：</p>
+<ul>
+<li>地方知識：研究材料、來源與文化脈絡。</li>
+<li>空間資料與分析：位置、空間關係與條件。</li>
+<li>AI 互動：提問、檢索與表達。</li>
+</ul>
+<p>三者整合的方向，是「讓地方提問，能連結知識與空間依據」，從內容製作，延伸到分析與情境理解。</p>
+<p>郭老師也從自己的經驗，描述 GeoAI 的發展脈絡。早期的 GeoAI，主要用於遙測影像的判釋，例如給 AI 衛星影像，讓它偵測地表的變遷並找出模式，這部分已經相當成熟。現在則進入「操作代理」的階段：AI 可以學習使用 GIS 軟體，協助畫圖、找資料、規劃流程與分析。例如郭老師曾在一場演講中，把講者說明舊地圖座標轉換方法的畫面截下來交給 AI，AI 很快就把這套轉換流程做了出來。郭老師把這個轉變形容為：從「AI 幫 GIS 做事」，走向「教 AI 使用 GIS」。</p>
+<p>郭老師認為，下一步是讓 AI「理解地方」。同樣是河流與道路，淡水與花蓮的意義並不相同；每個地方都有其歷史文化、族群與人口的底蘊，這些是在實體空間中看不到的。例如防災避難時，有些族人會往教會跑，而不是往官方的避難所，因為教會與他們的生活連結更深。如果 AI 能讀懂地方志、理解這些文化關係，GeoAI 就能發揮更大的作用。</p>
+<h3>二、文字、圖像、語音與位置，可以互相補充</h3>
+<p>郭老師進一步說明多模態的整合方向。四種輸入各有角色：</p>
+<table>
+<tr><th><strong>輸入</strong></th><th><strong>角色</strong></th><th><strong>提供的內容</strong></th></tr>
+<tr><td>文字</td><td>脈絡與來源</td><td>背景知識、歷史脈絡與參考來源，幫助理解地方</td></tr>
+<tr><td>圖像</td><td>物件與觀察線索</td><td>可見的物件、地形地貌與場景細節，作為觀察與推論的線索</td></tr>
+<tr><td>語音</td><td>提問與交流</td><td>以口語提出問題、補充想法或描述現場觀察，促進討論</td></tr>
+<tr><td>位置</td><td>地方與空間資料</td><td>地點的相對位置、周邊環境與空間脈絡</td></tr>
+</table>
+<p>四者共同回答兩個問題：「這是什麼？」以及「與這個地方有何關係？」郭老師提醒，位置是一種情境資料，可以由多個工具共同完成；不同的輸入可以互相補充，但仍需要資料與工具的協作。這是整合方向的示意，並非已經建置的系統。</p>
+<h3>三、兩個未來構想（待實作驗證）</h3>
+<p>郭老師提出兩個尚待實作驗證的構想。</p>
+<p>構想一，是從一張實察照片開始提問，分成四步：</p>
+<ol>
+<li>拍照與觀察：先留下自己的描述。</li>
+<li>提出問題：說明現象與疑問。</li>
+<li>連結教材：查找概念、資料與依據，例如風化與侵蝕、搬運與沉積、地形特徵與可能的成因。</li>
+<li>再觀察與驗證：比較不同的解釋，提出後續問題。</li>
+</ol>
+<p>在這個過程中，教師看見學生的提問過程，在概念與資料不足時介入。目標是讓 AI 支持探究，也保留學生自己的觀察與推理。郭老師特別提醒：影像與位置，不能直接證明地景的成因。</p>
+<p>構想二，是站在地方，連結故事與空間條件，同樣分成四步：</p>
+<ol>
+<li>確認物件與位置：透過影像、位置與人工確認。</li>
+<li>查找地方資料：使用可回溯的文獻與來源。</li>
+<li>依語言與需求說明：說明文化脈絡，選擇合適的表達。</li>
+<li>另行處理路線問題：需要有效的路網、開放資訊與分析。</li>
+</ol>
+<p>這個構想要求每個環節都能看見依據、限制與修正方式，並由地方專業者持續參與與確認內容。郭老師也說明，它需要整合辨識、檢索、語音與 GIS 等工具及資料。</p>
+<h3>四、生成式 AI 如何放大既有的專業與能力</h3>
+<p>演講的最後，郭老師用一張表整理前面的案例：</p>
+<table>
+<tr><th><strong>案例</strong></th><th><strong>既有專業</strong></th><th><strong>協作延伸</strong></th></tr>
+<tr><td>課堂</td><td>教材設計與學習引導</td><td>教材整理與助教支持</td></tr>
+<tr><td>鄉志</td><td>地方研究與考證</td><td>可對話的地方知識</td></tr>
+<tr><td>GIS</td><td>圖資管理與製圖判讀</td><td>協作製圖與修訂</td></tr>
+<tr><td>培力</td><td>解說經驗與主題整理</td><td>故事地圖共創</td></tr>
+<tr><td>走讀</td><td>路線安排與歷史觀點</td><td>有聲導覽與互動網頁</td></tr>
+<tr><td>口譯</td><td>語言與文史監測</td><td>跨語言交流與改述</td></tr>
+</table>
+<p>這些案例都經過同樣的流程：資料與知識、表達與製作、查核與修訂。郭老師的總結是：專業提供依據，AI 增加實現方式，判斷持續參與。他也坦言，AI 確實讓工作變多了，但也讓每一件事做起來更省力；而且這些成果不只留在校園，還能延伸到社區、公部門與各種工作坊。</p>
+<p>最後，郭老師把問題交給在場的老師：「哪些已累積資料或構想的工作，值得透過 AI 往前推進？」並邀請大家從今天的案例提問，分享自己的教學與地方工作，從已有的專業出發，討論下一步。</p>
+<h3>五、王進欽老師：產業沒落後，如何用地方創生轉型觀光？</h3>
+<p>王進欽老師以花蓮豐田的玉石與礦業為例提問：產業沒落之後，能否透過地方創生的方式轉型為觀光？</p>
+<p>郭老師認為，首先要看由誰來提案。外部團隊常帶著一股熱情，但在地社區的想法未必相同；地方創生通常由公所、在地社區組織或業者提案，也要避免只是一次性、補助結束就消失的「煙火式」活動。郭老師建議：可以由當地的考古博物館擔任空間展示與解說的基地，串連從考古、南島文化、日治時期的採礦到戰後的發展脈絡；再結合在地的觀光工廠提供體驗；並思考由誰來講這個故事，是在地的文史老師，還是早期礦工的後代。把這些條件湊齊後，再由公所或社區提出計畫，可行性會比較高。大學的角色，則比較是協助串連。</p>
+<p>郭老師也提到，關鍵終究是人。大學的學生多數來自外地，畢業後就離開；比較有機會承接的，是過去投入社區營造者的第二代，他們之中有些人在外地念完書後回到家鄉。如何培力這些「社造二代」承接地方創生與導覽，是目前努力的方向。王老師也分享了澳洲金礦小鎮的經驗：當地把小鎮恢復成十九世紀的樣貌，發展成體驗型的觀光，為原本的居民創造工作機會。</p>
+<h3>六、紀宗衡主任：AI 如何理解空間位置？</h3>
+<p>紀宗衡主任從資訊工程的角度提問：大型語言模型擅長處理文字，但不太理解文字敘述中的空間位置；空間資訊領域在這方面有什麼經驗？</p>
+<p>郭老師表示，這正是空間資訊領域正在處理的課題，國際上開始討論所謂的「AI-ready data」，也就是如何提供 AI 讀得懂的空間資料。政府的開放資料，從地名到門牌點位，其實已經相當豐富，技術上也做得到；真正的關鍵，在於法規願意開放到什麼程度，因為其中涉及國安與治安的考量。郭老師認為，防災是最適合檢驗 GeoAI 的議題：它有高度的不確定性與風險，又與人命直接相關，要求精確，不能報錯地方；而且在災害應變時，第一線人力不足、資訊不夠流通，最需要有人協助後勤與資訊的落地。</p>
+<h3>七、陳志成院長：運動觀光的應用</h3>
+<p>陳志成院長從運動與觀光的角度回應：例如舉辦大型國際賽事時，可以運用類似的方式介紹場館、規劃動線，讓國際觀光客與參賽選手更快理解賽事場地與周邊的觀光資源。</p>
+<p>郭老師認為這很有意思。以花蓮為例，有時也會舉辦國際運動賽事，選手在比賽之餘也想體驗在地，如何串連這些體驗、讓外籍選手理解，正是結合運動與觀光可以發揮的地方。</p>
+<h3>八、林孟龍主任：AI 時代，教師的角色是什麼？</h3>
+<p>林孟龍主任指出，郭老師完成的許多工作，助理的需求非常低，多半是透過自己與 AI 的協作完成。林主任也提到，微軟近期提出自願離職方案，約有 6 萬名、相當於全球約 27% 的員工符合申請資格；這反映出許多基層或中階的白領工作，可能逐漸受到 AI 影響。林主任因此提問：在 AI 時代，老師在教室與社會服務中的角色是什麼？</p>
+<p>郭老師從三個方面回應。第一，許多談 AI 的講者年紀較輕、多為資訊背景；而老師們經歷了從類比到數位的轉變，累積了豐富的教學與生活經驗，擁有自己的品味與鑑賞力。AI 強調快速、效率與優化，但很多事情需要慢慢看；就像音樂可以直接串流，仍有人喜歡聽黑膠。以防災為例，最有效率的方案不一定最合適，還要考慮地方的情感與許多非理性的因素，這正是老師可以協助判斷的地方。</p>
+<p>第二，是整合與跨域。AI 像是關在房間裡的大腦，看到的都是使用者給它的資料或它被訓練的內容；而人在真實生活中的感知、溫度與人際互動，是 AI 沒有的。老師可以把不同領域串連起來，從大學教育延伸到社區推廣。</p>
+<p>第三，郭老師用交響樂團比喻：過去要一群人才能演奏交響樂，現在 AI 可以扮演不同的樂手，但仍需要一位指揮家，決定樂曲如何詮釋、如何打動人心。老師正是這樣的角色。郭老師也提到，業界已經出現「AI 協調師」這類的職務；而老師最擅長把一件事情講清楚，因此最適合擔任設計人機協作的設計者。未來的學生，也需要學會帶領一群各具特色的 AI 一起工作。</p>
+<h3>參考資料</h3>
+<ul>
+<li>Esri. What is geospatial AI (GeoAI)? https://www.esri.com/en-us/capabilities/geoai/overview</li>
+<li>FOX 13 Seattle. Microsoft offers voluntary buyouts to 60,000 employees as tech giant reshapes its workforce. https://www.fox13seattle.com/news/microsoft-offers-voluntary-buyouts-60000-employees-tech-giant-reshapes-its-workforce</li>
+<li>Janowicz, K., Gao, S., McKenzie, G., Hu, Y., &amp; Bhaduri, B. (2020). GeoAI: Spatially explicit artificial intelligence techniques for geographic knowledge discovery and beyond. International Journal of Geographical Information Science, 34(4), 625–636.</li>
+</ul>
+</div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= SLIDES GALLERY ================= -->
+<section class="chapter" id="slides">
+  <div class="wrap">
+    <header class="chap-head">
+      <div class="chap-no">▦</div>
+      <div class="chap-kicker">完整投影片</div>
+      <h2>演講投影片瀏覽</h2>
+      <div><p class="chap-lead">依單元篩選，點選任一頁放大；放大後可用鍵盤 ← → 或滑動翻頁、Esc 關閉。</p></div>
+    </header>
+    <div class="gallery-filters" id="galleryFilters"></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ================= FINAL ================= -->
+<section class="final" id="next">
+  <div class="wrap">
+    <div class="block" style="margin-top:0">
+      <h3><span class="idx">練習</span>「≠」的練習：AI 時代的界線感</h3>
+      <p class="desc">整場演講反覆出現一種提醒：產出看起來很完整，不代表它就是事實或決定。左右兩邊相等嗎？點卡片揭曉。</p>
+      <div class="neq" id="neq">
+        <button class="neq-card" aria-pressed="false"><span class="l">潛勢情境</span><span class="op"></span><span class="r">即時災況</span><span class="why">淹水潛勢圖是情境模擬，不代表當下正在發生的災情。<span class="src">（第三篇・QGIS 製圖）</span></span></button>
+        <button class="neq-card" aria-pressed="false"><span class="l">場所清冊</span><span class="op"></span><span class="r">即時開設</span><span class="why">清冊上列出的避難場所，災時不一定已開設。<span class="src">（第三篇・QGIS 製圖）</span></span></button>
+        <button class="neq-card" aria-pressed="false"><span class="l">製圖成果</span><span class="op"></span><span class="r">疏散指示</span><span class="why">主題圖是資訊轉譯，立即行動仍應依官方指示。<span class="src">（第三篇・防災）</span></span></button>
+        <button class="neq-card" aria-pressed="false"><span class="l">候選文化遊程</span><span class="op"></span><span class="r">已驗證的自行車路線</span><span class="why">仍要結合地方知識、空間分析與現地確認。<span class="src">（第三篇・L4）</span></span></button>
+        <button class="neq-card" aria-pressed="false"><span class="l">民宿增加</span><span class="op"></span><span class="r">地方創生成功</span><span class="why">鄉志 GPT 在 L3 測試中能清楚說明兩者為何不能畫上等號。<span class="src">（第三篇・L3）</span></span></button>
+        <button class="neq-card" aria-pressed="false"><span class="l">立體島嶼</span><span class="op"></span><span class="r">實景三維重建</span><span class="why">「騎遊吉野」的島嶼視圖呈現的是行程意象。<span class="src">（第四篇・3D 網頁）</span></span></button>
+        <button class="neq-card" aria-pressed="false"><span class="l">記錄軌跡</span><span class="op"></span><span class="r">安全推薦路線</span><span class="why">騎過的 KML 軌跡，尚未經過安全驗證。<span class="src">（第四篇・3D 網頁）</span></span></button>
+        <button class="neq-card" aria-pressed="false"><span class="l">感知表現 4.88</span><span class="op"></span><span class="r">逐句翻譯準確度</span><span class="why">問卷反映參與者的感受，不是專業翻譯評鑑，也不等於學習提升。<span class="src">（第四篇・IPA）</span></span></button>
+        <button class="neq-card" aria-pressed="false"><span class="l">影像與位置</span><span class="op"></span><span class="r">地景成因的證明</span><span class="why">照片與座標是觀察線索，成因仍需概念與資料支持。<span class="src">（第五篇・構想一）</span></span></button>
+      </div>
+      <p class="check-status" id="neqStatus" aria-live="polite">已揭曉 <b>0</b> / 9</p>
+    </div>
+
+    <div class="block">
+      <h3><span class="idx">下一步</span>從你熟悉的工作開始</h3>
+      <div class="reflect">
+        <div>
+          <p class="quote" style="text-align:left;margin:0 0 16px;padding:0">哪些已累積資料或構想的工作，值得透過 AI 往前推進？<span class="qe">」</span><cite>投影片 p.58｜交流：從各位熟悉的工作開始</cite></p>
+          <p style="color:var(--ink-2)">試著用演講中的流程想一想：你手上的<b>資料與知識</b>是什麼？想用 AI 延伸哪種<b>表達與製作</b>？又要怎麼<b>查核與修訂</b>？</p>
+          <p style="font-size:14px;color:var(--ink-3)">文字只會儲存在你自己的瀏覽器中，不會上傳。</p>
+        </div>
+        <div>
+          <label for="reflectBox" class="visually-hidden">我的下一步</label>
+          <div class="prompts" id="prompts">
+            <button type="button">我已累積的資料：</button>
+            <button type="button">想交給 AI 的工作：</button>
+            <button type="button">需要我判斷的地方：</button>
+            <button type="button">要如何查核：</button>
+          </div>
+          <textarea id="reflectBox" placeholder="寫下你的下一步……"></textarea>
+          <div class="row"><button class="btn btn-ghost" id="copyReflect" style="padding:8px 18px;font-size:14px">複製文字</button><span class="saved" id="savedNote"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h4>關於本站</h4>
+      <p>本站整理自郭俊麟副教授（國立東華大學臺灣文化學系）於 2026 年 11 月 2 日在真理大學觀光事業學系的專題演講簡報，以及真理大學觀光事業學系據演講、會後交流逐字稿整理的科普系列文章（五篇）。第一至四篇以郭老師第一人稱撰寫；第五篇為座談紀要，以第三人稱撰寫。</p>
+      <p>互動元件為閱讀輔助的示意設計；文中研究數據與界線說明以原文為準。</p>
+    </div>
+    <div>
+      <h4>參考資料</h4>
+      <ul>
+        <li>Lundvall, B.-Å., &amp; Johnson, B. (1994). The learning economy. <i>Journal of Industry Studies, 1</i>(2), 23–42.</li>
+        <li>Lewis, P., Perez, E., Piktus, A., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. <i>NeurIPS 33</i>.</li>
+        <li>Sharma, M., Tong, M., Korbak, T., et al. (2024). Towards understanding sycophancy in language models. <i>ICLR 2024</i>.</li>
+        <li>Tilden, F. (1957). <i>Interpreting Our Heritage</i>. UNC Press.</li>
+        <li>Martilla, J. A., &amp; James, J. C. (1977). Importance-performance analysis. <i>Journal of Marketing, 41</i>(1), 77–79.</li>
+        <li>Janowicz, K., et al. (2020). GeoAI: Spatially explicit artificial intelligence techniques for geographic knowledge discovery and beyond. <i>IJGIS, 34</i>(4), 625–636.</li>
+        <li><a href="https://www.esri.com/en-us/capabilities/geoai/overview" target="_blank" rel="noopener">Esri. What is geospatial AI (GeoAI)?</a></li>
+        <li><a href="https://news.pts.org.tw/presentation/20250923mataian" target="_blank" rel="noopener">公視新聞網．奔流的馬太鞍之厄：圖解堰塞湖潰壩與撤離始末</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<a href="#top" class="to-top" id="toTop" aria-label="回到頂端">↑</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="投影片檢視">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="關閉">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一張">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="下一張">›</button>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
